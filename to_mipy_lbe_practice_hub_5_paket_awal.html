@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TO MIPY LBE Practice Hub — 5 Paket Awal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'Cambria', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #faf7f2;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .paper-surface {
+      background-color: #fffdf9;
+    }
+
+    .clues-on .clue-mark {
+      background-color: #fef08a;
+      border-bottom: 2px solid #eab308;
+      padding: 0 3px;
+      border-radius: 3px;
+      color: #1c1917;
+    }
+
+    .clue-mark {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+  <!-- Top Navigation & Progress Bar -->
+  <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-stone-900 text-amber-300 font-serif font-bold text-xl flex items-center justify-center shadow-2xs">
+          L
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-bold text-stone-900 text-base sm:text-lg tracking-tight truncate">
+              TO MIPY LBE Hub
+            </h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+              5 Paket Awal • #8, #7, #12, #5, #17
+            </span>
+          </div>
+          <p class="text-xs text-stone-500 hidden sm:block">
+            Literasi dalam Bahasa Inggris • Skor &amp; pembahasan muncul setelah menekan Kumpulkan &amp; Lihat Hasil Akhir
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Global Progress Pill -->
+        <div class="hidden md:flex items-center gap-2 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200">
+          <span class="text-xs text-stone-500 font-medium">Terjawab:</span>
+          <div class="w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
+            <div id="globalProgressBar" class="h-full bg-amber-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="globalProgressText" class="text-xs font-bold text-stone-800">0/100</span>
+        </div>
+
+        <button
+          id="openImportModalBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 transition cursor-pointer"
+        >
+          <span>+</span>
+          <span>Muat Paket Soal Baru</span>
+        </button>
+
+        <button
+          id="toggleReaderFocusBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-900 text-white hover:bg-stone-800 transition cursor-pointer shadow-2xs"
+        >
+          <span id="focusBtnIcon">📖</span>
+          <span id="focusBtnLabel">Fokus Baca</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Package Tabs -->
+    <div class="bg-stone-50 border-t border-stone-200/80">
+      <div id="packageTabsBar" class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+    <div id="mainGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Full Reading Passage / Forum Thread -->
+      <section id="readerSection" class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-stone-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="pkgBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-900 text-amber-200">
+              TO MIPY #8
+            </span>
+            <span id="pkgRangeBadge" class="text-xs font-medium text-stone-600">
+              Teks 1 • Soal 1–6
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Serif / Sans Toggle -->
+            <div class="inline-flex rounded-lg border border-stone-200 bg-stone-50 p-0.5 text-xs">
+              <button
+                id="serifBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-md font-serif font-semibold bg-white text-stone-900 shadow-2xs cursor-pointer"
+              >
+                Serif
+              </button>
+              <button
+                id="sansBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-md font-sans font-medium text-stone-600 hover:text-stone-900 cursor-pointer"
+              >
+                Sans
+              </button>
+            </div>
+
+            <!-- Font Size Controls -->
+            <div class="inline-flex items-center rounded-lg border border-stone-200 bg-stone-50 p-0.5 text-xs">
+              <button
+                id="fontDownBtn"
+                type="button"
+                class="px-2 py-1 rounded-md font-semibold text-stone-700 hover:bg-white cursor-pointer"
+                title="Perkecil ukuran teks"
+              >
+                A-
+              </button>
+              <span id="fontPxLabel" class="px-1.5 text-[11px] font-medium text-stone-500">16px</span>
+              <button
+                id="fontUpBtn"
+                type="button"
+                class="px-2 py-1 rounded-md font-semibold text-stone-700 hover:bg-white cursor-pointer"
+                title="Perbesar ukuran teks"
+              >
+                A+
+              </button>
+            </div>
+
+            <!-- Keyword Highlight Toggle -->
+            <button
+              id="clueToggleBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-amber-50 hover:border-amber-300 transition cursor-pointer"
+            >
+              💡 Sorot Kata Kunci
+            </button>
+          </div>
+        </div>
+
+        <article id="paperSheet" class="paper-surface rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-2xs">
+          <div class="border-b border-stone-200/80 pb-4 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 mb-1.5">
+              <span id="paperSource" class="font-semibold uppercase tracking-wider text-amber-800"></span>
+              <span id="paperMeta" class="text-stone-400"></span>
+            </div>
+            <h2 id="paperTitle" class="text-xl sm:text-2xl font-bold text-stone-900 leading-snug font-serif"></h2>
+            <p id="paperSubtitle" class="text-xs sm:text-sm text-stone-500 mt-1.5 leading-relaxed"></p>
+          </div>
+
+          <div id="paperContent" class="font-serif text-stone-800 leading-relaxed space-y-6" style="font-size: 16px;">
+            <!-- Populated by JavaScript -->
+          </div>
+        </article>
+      </section>
+
+      <!-- Right Column: Question Sheet & Deferred Grading -->
+      <aside id="quizSection" class="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-2xs">
+          <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-stone-100">
+            <div>
+              <h2 class="text-base font-bold text-stone-900">Lembar Latihan Soal</h2>
+              <p id="quizSubInfo" class="text-xs text-stone-500 mt-0.5"></p>
+            </div>
+            <div class="text-right bg-stone-50 px-3 py-1.5 rounded-xl border border-stone-200 shrink-0">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 block">
+                Status Penilaian
+              </span>
+              <span id="gradingStatusValue" class="text-xs font-bold text-stone-700">
+                Belum Dikumpulkan
+              </span>
+            </div>
+          </div>
+
+          <!-- Question Number Pills -->
+          <div class="py-3 border-b border-stone-100">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Navigasi Nomor</span>
+              <span id="pkgAnsweredCount" class="text-[11px] font-medium text-stone-500">0/6 terjawab</span>
+            </div>
+            <div id="questionNumberNav" class="flex flex-wrap gap-1.5">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Final Score Summary (Shown only after submitting) -->
+          <div id="finalSummaryCard" class="hidden mt-4 p-4 rounded-xl border border-amber-300 bg-amber-50/80 space-y-1.5">
+            <!-- Populated on submit -->
+          </div>
+
+          <!-- Inline Unanswered Prompt (No alert/confirm) -->
+          <div id="incompleteAlertBox" class="hidden mt-4 p-3.5 rounded-xl border border-amber-400 bg-amber-50 text-amber-950 text-xs space-y-2.5">
+            <p id="incompleteAlertMsg" class="font-semibold leading-relaxed"></p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="forceSubmitBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg font-semibold bg-stone-900 text-white hover:bg-stone-800 transition cursor-pointer"
+              >
+                Tetap Kumpulkan &amp; Lihat Hasil
+              </button>
+              <button
+                id="cancelIncompleteBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg font-semibold bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 transition cursor-pointer"
+              >
+                Lengkapi Jawaban
+              </button>
+            </div>
+          </div>
+
+          <!-- Questions List (Each card includes a compact toggleable full text box so text is always accessible right alongside every question) -->
+          <div id="questionCardsList" class="mt-4 space-y-5 max-h-[64vh] overflow-y-auto pr-1">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-4 pt-3.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
+            <button
+              id="retryPackageBtn"
+              type="button"
+              class="px-3 py-2 rounded-xl text-xs font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 transition cursor-pointer"
+            >
+              Ulangi Latihan
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="submitPackageBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 transition cursor-pointer shadow-2xs"
+              >
+                Kumpulkan &amp; Lihat Hasil Akhir
+              </button>
+              <button
+                id="nextPackageBtn"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-semibold text-amber-950 bg-amber-100 border border-amber-300 hover:bg-amber-200 transition cursor-pointer"
+              >
+                Paket Berikutnya →
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Modal: + Muat Paket Soal Baru -->
+  <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-2xs p-4">
+    <div class="bg-white rounded-2xl border border-stone-200 max-w-2xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-stone-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">Muat Paket Soal Baru</h3>
+          <p class="text-xs text-stone-500 mt-0.5">
+            Tempel JSON paket soal baru untuk menyimpannya di browser ini (<code>localStorage</code>) tanpa perlu mengedit ulang file GitHub.
+          </p>
+        </div>
+        <button
+          id="closeImportModalBtn"
+          type="button"
+          class="px-2.5 py-1 rounded-lg text-xs font-bold text-stone-500 hover:bg-stone-100 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <label for="importJsonTextarea" class="text-xs font-semibold text-stone-700">
+            Format JSON Paket Soal:
+          </label>
+          <button
+            id="fillSampleJsonBtn"
+            type="button"
+            class="text-xs font-semibold text-amber-800 hover:underline cursor-pointer"
+          >
+            Isi Contoh Format
+          </button>
+        </div>
+        <textarea
+          id="importJsonTextarea"
+          rows="10"
+          class="w-full rounded-xl border border-stone-300 p-3 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          placeholder='{"tabLabel":"TO MIPY #9 (1-5)","toLabel":"TO MIPY #9","rangeLabel":"Teks 1 • Soal 1–5","source":"Custom Set","meta":"1 Text","title":"Judul Teks","subtitle":"Ringkasan","passages":[{"label":"Text 1","paragraphs":["Paragraf 1..."]}],"questions":[{"number":1,"question":"Pertanyaan?","options":["A. ...","B. ...","C. ...","D. ...","E. ..."],"correctIndex":0,"explanation":"Pembahasan dalam bahasa Indonesia."}]}'
+        ></textarea>
+      </div>
+
+      <div id="importFeedbackMsg" class="hidden text-xs p-3 rounded-xl border"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+        <button
+          id="clearCustomSetsBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 transition cursor-pointer"
+        >
+          Hapus Paket Tambahan
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="cancelModalBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            id="saveImportedSetBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 transition cursor-pointer"
+          >
+            Simpan &amp; Buka Paket
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 mt-10 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <span>TO MIPY LBE Practice Hub • 5 Paket Awal (#8, #7, #12, #5, #17)</span>
+      <span>Jawaban tersimpan secara netral; skor &amp; pembahasan muncul setelah dikumpulkan.</span>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Complete dataset for the first 5 TO MIPY PDFs (@fairysenduka):
+     * 1. TO MIPY #8 (Q1-6 thread, Q7-13 PFAS & gut microbes, Q14-20 AR/VR/AI & pre-tech)
+     * 2. TO MIPY #7 (Q1-7 self-diagnosis thread, Q8-14 inflammation & diet, Q15-20 online polarization)
+     * 3. TO MIPY #12 (Q1-7 traditional dance thread, Q8-14 mamba venom & antivenom, Q15-20 traditional clothing & artist apparel)
+     * 4. TO MIPY #5 (Q1-7 online ticket scam thread, Q8-13 curiosity & ADHD, Q14-20 attendance autonomy & chronic absence)
+     * 5. TO MIPY #17 (Q1-7 switching careers in 30s thread, Q8-13 supercentenarians & longevity genes, Q14-20 bamboo tissue & China emissions)
+     */
+    const BUILTIN_PACKAGES = [
+      // ==================== 1. TO MIPY #8 ====================
+      {
+        id: 'mipy8-s1',
+        tabLabel: 'MIPY #8 • Teks 1 (1–6)',
+        toLabel: 'TO MIPY #8 (@faiirysenduka)',
+        rangeLabel: 'Thread Einstein & Merokok • Soal 1–6',
+        source: 'Forum Discussion • Apr 2023 – Jul 2025',
+        meta: '6 Forum Posts • ~3 min read',
+        title: 'If Einstein was so smart then why did he smoke?',
+        subtitle: 'Diskusi opini mengenai kebiasaan merokok Albert Einstein, kecerdasan di bidang tertentu, dan pengendalian diri.',
+        forumPosts: [
+          {
+            author: 'David Freeman',
+            date: '16th April 2023 | 13:56',
+            isOP: true,
+            text: 'If Einstein was so smart then why did he smoke?'
+          },
+          {
+            author: 'Jean-Marie Valheur',
+            date: '25th April 2025 | 14:10',
+            text: "As a young man, it is true that Albert smoked a lot. The prevailing thought was that there was nothing wrong with it, and tobacco companies openly and prolifically promoted the practice. As an older man, Albert's lung capacity was diminished due to his heavy smoking as informed by his doctor. He immediately stopped and never lit another cigarette again.\nThere is nothing wrong with having an unhealthy habit and holding on to it for a while, what would be considered as wrong is to hold on to the bad habit even after a doctor tells you it is negatively affecting your health. Albert stopped smoking when his doctor asked him to because he knew his doctor is more knowledgeable than himself on the subject."
+          },
+          {
+            author: 'Suraj Shidaganal',
+            date: '10th June 2025 | 15:02',
+            text: "Einstein probably did not know about the health risks of smoking because he died in 1955 and the link of smoking to cancer wasn't published until 1964. You smoke because the inner child wants you to smoke. When you're a genius, you're also better than everyone else at fooling yourself. That's the curse of intelligence."
+          },
+          {
+            author: 'Saurabh Gupta',
+            date: '22nd July 2025 | 14:13',
+            text: "Being an expert in one field doesn't mean your brain gets trained to make the right choice in every other field. Einstein had one of the most magnificent minds the human civilization had ever witnessed, but his brilliance was related to the workings of space-time, the relation of mass and energy, quantum theory of light, etc. But all this physics-related intelligence doesn't mean he had the <span class='clue-mark'>willpower</span> to quit smoking or had the determination to live a healthy life."
+          },
+          {
+            author: 'Ed de Almeida',
+            date: '22nd July 2025 | 02:39',
+            text: "I have two PhDs one in Mathematics and the other is in Psychoanalysis. I speak seven languages fluently and I've written eight books. Nonetheless, smoke a pipe. If you think that someone is a fool just because of their personal habit, that would be wrong. Live your life however you like."
+          },
+          {
+            author: 'Frank Oden',
+            date: '14th March 2024 | 07:54',
+            text: 'In my 20 years of career helping people quit smoking, I have met some of the smartest people you could imagine. Most smokers pick up the habit as teenagers, before their adult intelligence really <span class="clue-mark">kicks in</span>. Einstein did most of his smoking in the years before it was widely known how harmful it could be.'
+          }
+        ],
+        questions: [
+          {
+            number: 1,
+            question: "The word willpower found in Saurabh Gupta's Post is closest in meaning to",
+            options: ['A. self-control', 'B. desire', 'C. discipline', 'D. independence', 'E. aversion'],
+            correctIndex: 0,
+            explanation: 'Dalam konteks "had the willpower to quit smoking", willpower merujuk pada pengendalian diri (self-control) untuk menahan dorongan merokok.'
+          },
+          {
+            number: 2,
+            question: "What is the tone of Frank Oden's comment?",
+            options: ['A. ardent', 'B. hypocritical', 'C. arrogant', 'D. humble', 'E. thoughtful'],
+            correctIndex: 4,
+            explanation: 'Frank Oden menyampaikan pandangan reflektif dan penuh pertimbangan (thoughtful) berdasarkan 20 tahun pengalamannya membantu perokok.'
+          },
+          {
+            number: 3,
+            question: "The term kicks in said in Frank Oden's comment can be best substituted with ....",
+            options: ['A. takes effect', 'B. round off', 'C. bites the dust', 'D. ripen up', 'E. succumbs'],
+            correctIndex: 0,
+            explanation: 'Frasa "kicks in" berarti mulai bekerja atau mulai berlaku/terasa efeknya (takes effect).'
+          },
+          {
+            number: 4,
+            question: "Ed de Almeida wrote his response to David Freeman's question in order to",
+            options: [
+              'A. show that he is a very intelligent individual and has achieved many great things in his life',
+              'B. describe his personal choice in smoking and the achievement he had obtained while maintaining the habit',
+              'C. argue that he has a similar bad habit and same intelligence as Albert Einstein',
+              'D. explain that having a bad habit of smoking does not necessarily indicate that a person is less intelligent',
+              'E. argue that people should not care about what other people think and live their lives however they like'
+            ],
+            correctIndex: 3,
+            explanation: 'Ed de Almeida menjelaskan bahwa memiliki kebiasaan merokok tidak berarti seseorang bodoh atau kurang cerdas.'
+          },
+          {
+            number: 5,
+            question: "What is the main idea of Jean-Marie Valheur's comment in the thread?",
+            options: [
+              'A. To explain that Einstein smoked when he was young because society and tobacco companies considered it acceptable at the time',
+              'B. To describe having a bad habit is not a big problem, but it becomes wrong if someone keeps doing it even after being warned by a doctor',
+              'C. To argue that Einstein showed good judgement by stopping smoking after his doctor explained its negative effects',
+              'D. To show that Einstein stopped smoking because he respected the doctor\'s knowledge more than relying only on his own intelligence',
+              'E. To identify that Einstein\'s heavy smoking harmed his lungs and made him unable to continue the habit'
+            ],
+            correctIndex: 1,
+            explanation: 'Jean-Marie Valheur menekankan bahwa kebiasaan buruk menjadi masalah besar ketika tetap dipertahankan meski dokter sudah memperingatkan bahayanya.'
+          },
+          {
+            number: 6,
+            question: "Who in the thread provides the most respectful way of responding to David Freeman's post?",
+            options: ['A. Saurabh Gupta', 'B. Jean-Marie Valhaeur', 'C. Ed de Almeida', 'D. Suraj Shidaganal', 'E. Frank Oden'],
+            correctIndex: 1,
+            explanation: 'Jean-Marie Valheur menanggapi secara terstruktur, sopan, dan menghargai pengetahuan medis dokter serta fakta sejarah.'
+          }
+        ]
+      },
+      {
+        id: 'mipy8-s2',
+        tabLabel: 'MIPY #8 • Teks 1–2 (7–13)',
+        toLabel: 'TO MIPY #8 (@faiirysenduka)',
+        rangeLabel: 'PFAS & Gut Microbes • Soal 7–13',
+        source: 'ScienceNews & NRDC',
+        meta: '2 Texts • ~3.5 min read',
+        title: 'Forever Chemicals (PFAS) and Gut Microbes',
+        subtitle: 'Penyerapan PFAS oleh bakteri usus serta dampak paparan bahan kimia PFAS pada kesehatan dan lingkungan.',
+        passages: [
+          {
+            label: 'Text 1',
+            paragraphs: [
+              'Some microbes found in the human gut can absorb some per- and polyfluoroalkyl substances, or PFAS. Mice harboring those bacteria in their guts excreted PFAS in their feces, suggesting microbes are intestinal allies that flush forever chemicals from the body. Previous studies had shown that gut microbes can pick up and store unintended targets such as therapeutic drugs.',
+              'PFAS are a group of synthetic chemicals that have been used in various industries since the 1940s and considered to be the essential components in waterproof or stain-resistant products, including nonstick cookware and rain gear. Their persistence in the environment and the human body has earned them the moniker "forever chemicals" and have been linked to health problems such as high cholesterol, developmental delays and certain cancers, prompting a search for alternatives.',
+              'Kiran Patil, a molecular biologist at the University of Cambridge and her team exposed human gut bacteria to two common forms of PFAS and other pollutants. At various concentrations, multiple bacterial strains, including E. coli, soaked up PFAS in lab dishes, storing forever chemicals in clumps inside their cells. <span class="clue-mark">The microbes amassed between 20 and 75 percent of the chemicals with no negative effects.</span> Animals whose intestines have been cleared of existing microbes and replaced with kinds that live in people had more PFAS in <span class="clue-mark">their</span> poop than microbe-free mice. The finding suggests that gut bacteria can carry forever chemicals out of the body in feces.',
+              'To determine if the same happens in people, researchers could track differences in gut microbiomes and PFAS levels in people from the same place, Patil says. Or people could take probiotics containing forever chemical-absorbing bacteria to test if levels go down.'
+            ],
+            footnote: '(Adapted from https://www.sciencenews.org)'
+          },
+          {
+            label: 'Text 2',
+            paragraphs: [
+              'A class of manmade chemicals known as PFAS-which stands for per- and polyfluoroalkyl substances is part of what makes these consumer goods water-, stain-, and grease-resistant. PFAS are also toxic at extremely low levels (i.e. parts per quadrillion), posing significant risks to our health. And if you\'re wondering why they\'re called "forever chemicals," it\'s because they are nearly indestructible.',
+              'PFAS have now been linked to a wide range of health risks in both human and animal studies including cancer (kidney and testicular), hormone disruption, liver and thyroid problems, interference with vaccine effectiveness, reproductive harm, and abnormal fetal development. PFAS can be toxic to adults and especially children, whose developing bodies are more vulnerable. Some PFAS have even been known to build up in a child before birth. Alarmingly, PFAS were detected in the breast milk, umbilical cord blood, or bloodstreams of 98 percent of participants in a National Health and Nutrition Examination Survey by the Centers for Disease Control and Prevention.',
+              'PFAS are used widely in our clothing, shoes, and accessories. These chemicals also cause pollution at every stage of production. At the PFAS chemical manufacturing facilities and garment factories, they often contaminate the air, water, and soil of the surrounding environment.',
+              'PFAS has infiltrated our food system too. <span class="clue-mark">These chemicals are frequently used to make packaging like pizza boxes grease-resistant or to make nonstick pans and unfortunately, the water system is not immune to PFAS as well.</span> The contamination in water comes from several sources-like the industrial (and still mostly legal) dumping of PFAS directly into rivers, lakes, and streams, or the seeping of PFAS into groundwater from waste in our landfills and from burning PFAS-containing products and waste in incinerators.'
+            ],
+            footnote: '(Adapted from https://www.nrdc.org)'
+          }
+        ],
+        questions: [
+          {
+            number: 7,
+            question: 'The word their found in Text 1 paragraph 3 sentence 2 refers to',
+            options: ['A. microbe-free mice', 'B. bacteria E. coli', 'C. multiple bacterial strains', 'D. other pollutants', 'E. forever chemicals'],
+            correctIndex: 0,
+            explanation: 'Dalam kalimat tersebut, "their" merujuk pada hewan uji (mice) yang ususnya diisi bakteri manusia sehingga mengeluarkan lebih banyak PFAS dibanding mencit bebas mikroba.'
+          },
+          {
+            number: 8,
+            question: '"These chemicals are frequently used to make packaging like pizza boxes grease-resistant or to make nonstick pans and unfortunately, the water system is not immune to PFAS as well." Which of the following best paraphrases the sentence above?',
+            options: [
+              'A. PFAS are now included in the production of pizza packaging as well as nonstick pans, however the water system remains slightly immune to the chemicals.',
+              'B. The use of PFAS has now extended to not only the water system but also to the production of cooking utensils as well as food and beverages packaging.',
+              'C. Forever chemicals are solely manufactured for the food industry, ensuring that packaging and cookware remain safe while leaving the environment unaffected.',
+              'D. PFAS are commonly applied to grease-resistant packaging and nonstick cookware, and their contamination has also extended into water systems.',
+              'E. PFAS are frequently incorporated into packaging and cookware to prevent grease and sticking, and they have likewise been linked to environmental hazards.'
+            ],
+            correctIndex: 3,
+            explanation: 'Opsi D secara akurat menyatakan ulang penggunaan PFAS pada kemasan tahan minyak dan peralatan masak antilengket serta penyebarannya ke sistem air.'
+          },
+          {
+            number: 9,
+            question: 'How does Text 1 maintain coherence in presenting its main points?',
+            options: [
+              'A. It maintains coherence by focusing on the infiltration of the chemical into people\'s lives through wearables and water systems, supported by presenting a study University of California.',
+              'B. It maintains coherence by first briefly explaining the background information on the chemical which is supported by presenting research findings on microbes and the chemicals.',
+              'C. It maintains coherence by using statistical evidence about the prevalence of PFAS in the human body and how the chemicals can be safely removed by using probiotics.',
+              'D. It maintains coherence by explaining why forever-chemical is necessary to be used in industries while also providing the opposite argument to spread awareness about the health risks.',
+              'E. It maintains coherence by organizing details about the PFAS and microbe interaction in the human body and the process of discovery in the University of Cambridge.'
+            ],
+            correctIndex: 1,
+            explanation: 'Text 1 menyajikan latar belakang singkat PFAS dan risikonya lalu diperkuat temuan penelitian mengenai mikroba dan PFAS.'
+          },
+          {
+            number: 10,
+            question: 'After reading the two texts, what can be concluded about the danger of PFAS?',
+            options: [
+              'A. PFAS may continue to pose long-term health risks, though advances in microbiome research could potentially offer new ways to mitigate their effect.',
+              'B. PFAS will continue to endanger human health and the environment, and without strict regulation and innovation, their harmful impact may expand globally.',
+              'C. The persistence of PFAS suggests that contamination in water, soil, and food systems will likely intensify if industrial practices remain unchanged.',
+              'D. PFAS are expected to become less of a concern in the future, as gut microbes have already proven sufficient to neutralize their toxicity in humans.',
+              'E. The danger of PFAS is diminishing, since widespread awareness and alternative technologies will soon eliminate their presence in industries.'
+            ],
+            correctIndex: 0,
+            explanation: 'Kedua teks menunjukkan bahaya kesehatan jangka panjang dari PFAS, sementara riset mikrobioma memberi peluang mitigasi.'
+          },
+          {
+            number: 11,
+            question: 'What is the main purpose of Text 2?',
+            options: [
+              'A. To describe the chemical nature of PFAS and explain why these substances are considered nearly indestructible in the environment',
+              'B. To explain the extensive application of PFAS in modern consumer products while addressing their serious health and environmental risks',
+              'C. To examine the pathways through which PFAS spread into the environment, including production, consumer use, and waste-management processes',
+              'D. To highlight the significant danger of PFAS exposure among vulnerable groups such as children and pregnant women',
+              'E. To document which aspects of the daily lives PFAS have infiltrated into and ways to prevent further exposure'
+            ],
+            correctIndex: 1,
+            explanation: 'Tujuan utama Text 2 adalah menjelaskan penggunaan luas PFAS pada produk konsumen sekaligus bahayanya bagi kesehatan dan lingkungan.'
+          },
+          {
+            number: 12,
+            question: "According to Text 1, which of the following is the appropriate finding of Patil's team?",
+            options: [
+              'A. Mice harboring good gut bacteria excrete PFAS in their feces which suggests that microbes are intestinal allies.',
+              'B. Participants who took probiotics during the study were found to have their PFAS chemicals levels go down.',
+              'C. Patil and her team used human gut bacteria and exposed them to two common forms of PFAS and other pollutants.',
+              'D. Multiple bacterial strains included in the study aggregated 20 - 75% of the chemicals into their cells with no negative effects.',
+              'E. The discovery of PFAS detected in the breast milk and umbilical cord blood after prolonged exposure to PFAS.'
+            ],
+            correctIndex: 3,
+            explanation: 'Berbagai galur bakteri menyerap 20–75% PFAS ke dalam selnya tanpa dampak negatif.'
+          },
+          {
+            number: 13,
+            question: 'How is Text 1 structured to present its information?',
+            options: [
+              'A. The passage introduces microbial absorption of PFAS, outlines industrial usage, reports laboratory and animal findings, and concludes with implications for prospective human health research.',
+              'B. The passage emphasizes PFAS\'s detrimental effects, details environmental persistence, explains industrial proliferation, and concludes by advocating the necessity of safer chemical alternatives.',
+              'C. The passage highlights microbial-PFAS interaction, explains chemical persistence and associated risks, presents experimental findings in bacteria and animals, and ends by considering prospective human research applications.',
+              'D. The passage recounts PFAS\'s historical development and usage, outlines purported advantages, considers microbial degradation potential, and concludes by promoting probiotics as possible mitigation strategies.',
+              'E. The passage introduces PFAS health hazards, delineates properties and industrial roles, underscores ecological consequences, and concludes by urging regulatory measures to mitigate global risks.'
+            ],
+            correctIndex: 2,
+            explanation: 'Struktur Text 1: interaksi mikroba-PFAS, persistensi & risiko, hasil uji bakteri dan hewan, lalu prospek penelitian pada manusia.'
+          }
+        ]
+      },
+      {
+        id: 'mipy8-s3',
+        tabLabel: 'MIPY #8 • Teks 3–4 (14–20)',
+        toLabel: 'TO MIPY #8 (@faiirysenduka)',
+        rangeLabel: 'Tech Evolution & Pre-Tech Era • Soal 14–20',
+        source: 'Medium & Forbes',
+        meta: '2 Texts • ~3.5 min read',
+        title: 'Future Interfaces (AR/VR/AI) vs. Pre-Technology Communication',
+        subtitle: 'Kemajuan interaksi teknologi masa depan dibandingkan komunikasi dan hiburan pada era pra-teknologi.',
+        passages: [
+          {
+            label: 'Text 3',
+            paragraphs: [
+              'There are moments throughout history where we can point to the development of new technology and say: "These inventions proliferated deeply in society and changed the course of the way we live our lives." Smartphones, laptops and even before that-desktop computers and television sets, <span class="clue-mark">they</span> all came into the market, took hold of consumers, became essential and completely revolutionized our everyday lives. They changed how we learn and teach, connect and communicate, perform work and have fun fundamentally reshaping society and our place in it. All of these devices have become ubiquitous parts of our daily lives thanks to the inventions in how humans and technology interact. The question is: What\'s ahead of us?',
+              '<span class="clue-mark">The consensus in the technology industry is that the next big advancement in consumer devices will involve augmented reality (AR) and virtual reality (VR).</span> For these devices to go beyond niche applications, they have to enable natural and intuitive human interactions with eye gaze, hand gestures and voice inputs. We\'ll interface with technology the same way we interact with other humans. Advances in artificial intelligence (AI), based on machine learning techniques, are increasingly enabling robust computer vision and language understanding technologies that will make this possible.',
+              'The rapid advances in AI will have a profound impact on how humans and devices interact. It will make our tasks easier while helping us live better and healthier lives. You don\'t always know when you\'re living in a historical moment, but this is one of those times we\'ll look back on and remember how this evolution of technology changed how humans interact with and benefit from the technology around them.'
+            ],
+            footnote: '(Adapted from https://medium.com)'
+          },
+          {
+            label: 'Text 4',
+            paragraphs: [
+              'In the ever-evolving landscape of human civilization, one of the most significant and transformative forces has been the advent of technology. From the invention of the wheel to the development of artificial intelligence, technology has shaped the way we live, work, and interact with the world around us. The impact of technology on society is profound, and it is fascinating to examine how people\'s lives before the integration of various technological advancements.',
+              'Communication in the pre-technology era was primarily face-to-face or through written letters. People relied on personal interactions, which often meant a limited circle of contacts. Letters, telegrams, and landline phones were the most advanced means of long-distance communication. <span class="clue-mark">The slow pace of communication demanded patience, but it also encouraged more thoughtful and deliberate exchanges.</span> Furthermore, entertainment was predominantly outdoor and social. <span class="clue-mark">People gathered for community events, such as fairs and festivals, and relied on physical games and activities.</span>',
+              'The shift from a pre-technology world to a digital age has transformed society in numerous ways. Some of these changes have been unequivocally positive, while others have raised complex challenges.'
+            ],
+            footnote: '(Adapted from https://www.forbes.com)'
+          }
+        ],
+        questions: [
+          {
+            number: 14,
+            question: 'According to Text 3, which technology advancement could answer the question "What\'s ahead of us?"?',
+            options: [
+              'A. Artificial intelligence (AI) and Machine learning',
+              'B. Virtual Reality (VR) and Artificial Intelligence (AI)',
+              'C. Virtual Reality (VR) and Augmented Reality (AR)',
+              'D. Artificial Reality (AR) and Virtual Reality (VR)',
+              'E. Artificial Reality (AR) and Artificial Intelligence (AI)'
+            ],
+            correctIndex: 2,
+            explanation: 'Konsensus industri teknologi pada Text 3 menyebut kemajuan besar perangkat konsumen berikutnya melibatkan augmented reality (AR) dan virtual reality (VR).'
+          },
+          {
+            number: 15,
+            question: "Which of the following in Text 4 shows the author's positive attitude toward communication in the pre-technology era?",
+            options: [
+              'A. The author emphasizes that the form of communication back in the day meant a limited circle of contacts.',
+              'B. The author argues that technology has profoundly impacted the society which has made the pre-technology era become ancient.',
+              'C. The author states that face-to-face communication and written letters often demand more patience which ultimately creates a strong community.',
+              'D. The author highlights that the slower pace of letter-based communication promoted patience that encouraged more thoughtful and deliberate communication.',
+              'E. The author describes that outdoor gatherings and community festivals served as the primary forms of entertainment which strengthened community bonds.'
+            ],
+            correctIndex: 3,
+            explanation: 'Text 4 menyoroti tempo komunikasi yang lebih lambat mendorong kesabaran serta pertukaran pesan yang lebih matang dan terukur.'
+          },
+          {
+            number: 16,
+            question: 'Based on Text 3, what might likely happen in the future in regards to the advancement of technology?',
+            options: [
+              'A. Future devices will have the integration of AR and VR technologies with natural interactions through gaze, gestures, and voice.',
+              'B. The adoption of AI, AR, and VR will not remain in the niche markets, since the natural human-technology interaction could not be achieved just yet.',
+              'C. Future advancements in technology will focus on preserving traditional methods of human connections, prioritizing face-to-face interactions over digital tools.',
+              'D. Artificial intelligence with the help of machine learning might replace human roles in the entertainment industry.',
+              'E. The evolution of technology has already reached its peak, therefore further advancement will be hard to achieve.'
+            ],
+            correctIndex: 0,
+            explanation: 'Perangkat AR/VR masa depan mengintegrasikan interaksi alami melalui tatapan mata, gestur tangan, dan suara.'
+          },
+          {
+            number: 17,
+            question: 'According to Text 4, what is the author trying to emphasize by describing how people communicate in the pre-technology era?',
+            options: [
+              'A. To emphasize that the transition from traditional to digital communication brought significant changes in how humans connect',
+              'B. To describe that traditional communication methods completely hindered the development of social entertainment in the past',
+              'C. To argue that people in the pre-technology era had broad access to efficient long-distance communication channels',
+              'D. To show that pre-technology communication was more meaningful and human compared to the fast-paced interactions of the digital era',
+              'E. To highlight the limitations of pre-technology communication, which required patience and relied on smaller social circles'
+            ],
+            correctIndex: 0,
+            explanation: 'Penulis menyoroti betapa peralihan dari pola lama ke era digital membawa perubahan besar pada cara manusia terhubung.'
+          },
+          {
+            number: 18,
+            question: 'The term "these inventions" in Text 3 refers to',
+            options: [
+              'A. the advancement of AI through machine learning',
+              'B. the progressive human - technology interaction',
+              'C. new technology developments, such as smartphones and laptops',
+              'D. the alteration in how society connects and communicates',
+              'E. technology advancements of augmented reality and virtual reality'
+            ],
+            correctIndex: 2,
+            explanation: 'Kalimat berikutnya langsung mencontohkan perangkat seperti smartphone, laptop, komputer meja, dan televisi.'
+          },
+          {
+            number: 19,
+            question: 'What is the relation between the two texts?',
+            options: [
+              'A. Text 3 illustrates how modern technologies reshape life, while Text 4 describes both earlier forms of communication and today\'s digital society.',
+              'B. Text 3 argues that innovations will redefine human experience, while Text 4 shows that earlier changes had already reshaped social interactions.',
+              'C. Text 3 discusses current technological progress with future potential, while Text 4 dives into the world of the pre-technology era.',
+              'D. Text 3 predicts future shifts through AI, AR, and VR, while Text 4 explains the contrast between pre-technology communication and the digital era.',
+              'E. Text 3 Identifies the types of upcoming devices with human-like interactions, while Text 4 outlines the broader trajectory of technology across several eras.'
+            ],
+            correctIndex: 1,
+            explanation: 'Text 3 menekankan inovasi teknologi yang membentuk ulang pengalaman manusia, sedangkan Text 4 menunjukkan perubahan sebelumnya juga membentuk interaksi sosial.'
+          },
+          {
+            number: 20,
+            question: 'In Text 4, how did people in the pre-technology era get their entertainment?',
+            options: [
+              'A. People were able to get entertainment through written letters and social gatherings.',
+              'B. Entertainments were enjoyed by ways of outdoor activities and early internet culture.',
+              'C. The most advanced forms of entertainment were landline phones and telegrams.',
+              'D. Entertainment during the late pre-technology era was enjoyed through television sets.',
+              'E. Fairs and festivals were one way where people found their entertainment.'
+            ],
+            correctIndex: 4,
+            explanation: 'Text 4 Paragraf 2 menyebutkan hiburan banyak diperoleh melalui acara komunitas seperti pekan raya dan festival (fairs and festivals).'
+          }
+        ]
+      },
+
+      // ==================== 2. TO MIPY #7 ====================
+      {
+        id: 'mipy7-s1',
+        tabLabel: 'MIPY #7 • Teks 1 (1–7)',
+        toLabel: 'TO MIPY #7 (@fairysenduka)',
+        rangeLabel: 'Thread Self-Diagnosis • Soal 1–7',
+        source: 'Forum Discussion • Sep 2025',
+        meta: '6 Forum Posts • ~3 min read',
+        title: 'Self-Diagnosing Health Symptoms Online: Help or Harm?',
+        subtitle: 'Diskusi pengalaman dan pandangan klinis mengenai pelacakan gejala mandiri serta diagnosis diri sebelum berkonsultasi medis.',
+        forumPosts: [
+          {
+            author: 'ClaraJ_',
+            date: 'Posted: September 28, 2025, 8:42 PM',
+            isOP: true,
+            text: 'Two years ago I started having wild mood swings and constant fatigue. My GP said it was just "stress from work." I began reading medical forums, tracking my symptoms, and stumbled across something called "cyclothymia." When I brought it up, my psychiatrist ran proper assessments and it was that. I know self-diagnosing online can be risky, but it honestly saved me time and sanity. Without that first hunch, I might still think I was just "lazy."'
+          },
+          {
+            author: 'dr_kellen_psych',
+            date: 'Posted: September 28, 2025, 10:07 PM',
+            text: 'As a clinician, I see both sides. Self-diagnosis can be empowering if <span class="clue-mark">it</span> leads you to seek confirmation, not validation. The danger is when people stop at "TikTok told me I have this." Clara did it right-she collected data, not just vibes. I wish more people came in with that kind of self-awareness; it makes collaboration easier, not harder.'
+          },
+          {
+            author: 'GeorgeInTransit',
+            date: 'Posted: September 29, 2025, 7:15 AM',
+            text: 'I tried to diagnose myself with gluten intolerance once, went off bread for six months, and felt worse than ever. Sometimes you just need to eat properly and stop Googling symptoms, you know?'
+          },
+          {
+            author: 'MiraLang',
+            date: 'Posted: September 29, 2025, 9:04 AM',
+            text: "@GeorgeInTransit not sure that's comparable-Clara's case involved an actual disorder and a follow-up with professionals. I had a similar experience with chronic pain; forums helped me realize I might have endometriosis. My doctor finally listened after I came in with months of notes. So yes, the internet can mislead, but it can also give language to what's been dismissed."
+          },
+          {
+            author: 'Marcus Files',
+            date: 'Posted: September 29, 2025, 1:33 PM',
+            text: "Exactly. Documenting your symptoms builds a paper trail. When patterns are visible-dates, triggers, severity-doctors can't easily <span class='clue-mark'>wave them off</span>. My sister's fibromyalgia diagnosis only happened because she had years of records she first made for herself."
+          },
+          {
+            author: 'niamhcampbell',
+            date: 'Posted: September 30, 2025, 10:18 AM',
+            text: 'I used to roll my eyes at people "self-diagnosing" ADHD online, until I did the same. I kept forgetting deadlines, zoning out mid-conversation classic symptoms I thought were just burnout. Once I got tested, my results matched almost perfectly. Sometimes self-diagnosis isn\'t delusion; it\'s the beginning of self-advocacy.'
+          }
+        ],
+        questions: [
+          {
+            number: 1,
+            question: 'The entirety of the opinion thread centers around',
+            options: [
+              'A. the importance of tracking one\'s symptoms for better medical care',
+              'B. the pros and cons of self-diagnosing before consulting professionals',
+              'C. how online forums can mislead people into false health assumptions',
+              'D. different ways to prepare before visiting a psychiatrist',
+              'E. the role of doctors in confirming patients\' self-assumptions'
+            ],
+            correctIndex: 1,
+            explanation: 'Seluruh thread membahas pro dan kontra (pros and cons) melakukan self-diagnosis sebelum berkonsultasi ke tenaga profesional.'
+          },
+          {
+            number: 2,
+            question: 'The word it in "Self-diagnosis can be empowering if it leads you to seek confirmation, not validation." refers to',
+            options: ['A. the diagnosis', 'B. the internet', 'C. self-diagnosis', 'D. professional assessment', 'E. the feeling of being validated'],
+            correctIndex: 2,
+            explanation: 'Kata ganti "it" merujuk langsung pada subjek kalimat, yaitu self-diagnosis.'
+          },
+          {
+            number: 3,
+            question: "What does the phrase wave them off in MarcusFiles' post mean?",
+            options: [
+              'A. ignore or dismiss something as unimportant',
+              'B. welcome something with enthusiasm',
+              'C. try to explain something clearly',
+              'D. approve something reluctantly',
+              'E. respond with curiosity'
+            ],
+            correctIndex: 0,
+            explanation: '"Wave them off" berarti mengabaikan atau menepis sesuatu karena dianggap kurang penting.'
+          },
+          {
+            number: 4,
+            question: "Which statement best paraphrases GeorgeInTransit's commentary?",
+            options: [
+              'A. George believes online research can sometimes replace medical advice.',
+              'B. George thinks sometimes it is better to eat properly and not rely so much on Googling symptoms.',
+              'C. George suggests that healthy habits matter more than diagnosis.',
+              'D. George argues that searching symptoms online is the best way to understand health issues.',
+              'E. George believes dietary changes are a guaranteed way to solve health problems.'
+            ],
+            correctIndex: 1,
+            explanation: 'George menyarankan makan secara tepat dan tidak terlalu bergantung mencari gejala di Google.'
+          },
+          {
+            number: 5,
+            question: "What can be inferred about ClaraJ 's personality based on her post?",
+            options: [
+              'A. She tends to act impulsively without consulting professionals.',
+              'B. She dislikes doctors and avoids medical settings whenever possible.',
+              'C. She believes online information is always more accurate than doctors.',
+              'D. She exaggerates her symptoms to get attention.',
+              'E. She is detail-oriented and proactive about understanding her condition.'
+            ],
+            correctIndex: 4,
+            explanation: 'Clara mencatat gejala, membaca forum medis, dan membawanya ke psikiater—menunjukkan sikap proaktif dan teliti.'
+          },
+          {
+            number: 6,
+            question: 'According to dr_kellen_psych, the danger of self-diagnosing lies in',
+            options: [
+              'A. depending on online sources instead of professional confirmation',
+              'B. misunderstanding doctors\' advice and ignoring their diagnosis',
+              'C. relying on social media validation without further assessment',
+              'D. collecting too much data and overwhelming the clinicians',
+              'E. thinking that all online medical information is accurate'
+            ],
+            correctIndex: 2,
+            explanation: 'Bahaya terjadi ketika orang berhenti pada validasi media sosial tanpa pemeriksaan/asesmen lanjutan.'
+          },
+          {
+            number: 7,
+            question: 'Which pair of commentators strongly believe in building a solid paper trail for one\'s potential illness?',
+            options: [
+              'A. ClaraJ_ and dr_kellen_psych',
+              'B. MiraLang and MarcusFiles',
+              'C. GeorgeInTransit and MiraLang',
+              'D. MarcusFiles and niamhcampbell',
+              'E. ClaraJ_ and niamhcampbell'
+            ],
+            correctIndex: 1,
+            explanation: 'MiraLang membawa catatan gejala berbulan-bulan ke dokter dan MarcusFiles menekankan catatan gejala sebagai paper trail.'
+          }
+        ]
+      },
+      {
+        id: 'mipy7-s2',
+        tabLabel: 'MIPY #7 • Teks 1–2 (8–14)',
+        toLabel: 'TO MIPY #7 (@fairysenduka)',
+        rangeLabel: 'Inflammation & Anti-Inflammatory Diet • Soal 8–14',
+        source: 'The Conversation & NCBI',
+        meta: '2 Texts • ~4 min read',
+        title: 'Acute vs. Chronic Inflammation and Anti-Inflammatory Diets',
+        subtitle: 'Perbedaan peradangan akut dan kronis, faktor gaya hidup, serta peran pola makan anti-inflamasi.',
+        passages: [
+          {
+            label: 'Text 1',
+            paragraphs: [
+              'People often think of inflammation as something to avoid at all costs, but it\'s actually a healthy and normal process that helps the body heal and defend itself against infections, injuries, or diseases. Without it, we wouldn\'t recover from even small injuries. Inflammation and the immune system work together: when the body notices injury or infection, the immune system starts to trigger inflammation, which brings immune cells, nutrients and oxygen to the affected area. <span class="clue-mark">This</span> helps with healing.',
+              'Inflammation can be short-term (acute) or long-term (chronic). Acute inflammation is helpful and part of normal healing. For example, a scraped knee becomes red, swollen and warm as the skin repairs, or a sore throat swells while fighting infection. Chronic inflammation, on the other hand, can be harmful. It occurs at a low level over time and is often unnoticed, but is linked with many chronic diseases including heart disease, type 2 diabetes and cancer.',
+              '<span class="clue-mark">Factors such as age, smoking, sedentary behaviour, obesity, hormonal changes, stress and irregular sleep patterns have all been linked with chronic inflammation.</span> Diet also plays a key role. A typical Western diet, which is high in ultra-processed foods such as packaged baked goods, soft drinks, fast food, processed meats and confectionery, and low in fresh fruits and vegetables, has been strongly linked with higher levels of inflammation.'
+            ],
+            footnote: '(Adapted from https://theconversation.com/)'
+          },
+          {
+            label: 'Text 2',
+            paragraphs: [
+              'Anti-inflammatory diets are not new constructions; their foundations have existed for centuries. However, they are a relatively new disease treatment and prevention tool. Examples include a traditional Mediterranean diet, the Dietary Approaches to Stop Hypertension (DASH) diet, and traditional Okinawan, Nordic, or Mexican diets. These diets share similar core foundations and recommendations. They are components of a <span class="clue-mark">holistic</span> lifestyle approach that includes regular physical activity, socialization, adequate rest, and a consumable diet that is biodiverse, fresh, seasonal, and local to the region. The most significant food components are fruits and vegetables, with recommendations for 1 or 2 servings of each at every meal.',
+              'Whole grains and unsaturated fats, like olive oil, are also heavily emphasized. Protein is sourced from legumes and lean proteins such as fish and chicken. Red meat is consumed rarely, perhaps once every 1 to 2 weeks. The remainder of dietary caloric intake is from smaller amounts of dairy, alcohol, and processed foods. These diets do not stimulate the inflammatory cascade to a significant degree.',
+              'Leading anti-inflammatory diets contain increased proportions of fruits and vegetables. The positive impact of a diet rich in fruits and vegetables, leading to an overall reduction in morbidity and mortality in various cancers, has been widely published. Fruits and vegetables contain substances shown to be protective against cancer development, such as allium compounds, selenium, isoflavones, protease inhibitors, phytosterols, and folic acid. These bioactive compounds work collaboratively to exert their protective effects.',
+              'Many anti-inflammatory diets also emphasize the consumption of whole grains, nuts, and legumes. These foods promote a reduced <span class="clue-mark">glycemic index burden</span>, which has been associated with a reduction in inflammation and the development of malignancies. Long-term adherence to an anti-inflammatory diet contributes to a reduced risk of cardiovascular disease through unsaturated fats, phytosterols, and polyphenols that lower cholesterol and decrease prolonged inflammatory states.'
+            ],
+            footnote: '(Adapted from https://www.ncbi.nlm.nih.gov/)'
+          }
+        ],
+        questions: [
+          {
+            number: 8,
+            question: 'The demonstrative pronoun this in "This helps with healing." refers to',
+            options: [
+              'A. inflammation and the immune system',
+              'B. immune cells, nutrients, and oxygen',
+              'C. healing to the affected area',
+              'D. immune system\'s reaction upon infection',
+              'E. acute and chronic inflammation'
+            ],
+            correctIndex: 1,
+            explanation: 'Inflamasi membawa sel imun, nutrisi, dan oksigen ke area yang terdampak, dan hal itulah ("This") yang membantu penyembuhan.'
+          },
+          {
+            number: 9,
+            question: 'The word holistic used in the first paragraph of Text 2 is similar in meaning to',
+            options: ['A. limited', 'B. incomplete', 'C. individual', 'D. comprehensive', 'E. narrow'],
+            correctIndex: 3,
+            explanation: '"Holistic" berarti menyeluruh atau komprehensif (comprehensive).'
+          },
+          {
+            number: 10,
+            question: 'How is Text 1 structured?',
+            options: [
+              'A. It opens with a general understanding of inflammation and moves toward specific examples to clarify the concept.',
+              'B. It presents a list of possible causes and effects of inflammation without explaining their connection.',
+              'C. It describes the events of inflammation in the order that they occur over time.',
+              'D. It explains the causes of inflammation and the effects it can have on the body, showing a clear cause-and-effect relationship.',
+              'E. It contrasts two different opinions about inflammation to show opposing viewpoints.'
+            ],
+            correctIndex: 0,
+            explanation: 'Text 1 diawali pemahaman umum inflamasi lalu diperjelas melalui contoh spesifik seperti lutut tergores dan radang tenggorokan.'
+          },
+          {
+            number: 11,
+            question: 'Many anti-inflammatory diets also highlight eating whole grains, nuts, and legumes. These foods help lower ..., which has been linked to decreased inflammation and a lower risk of developing cancers.',
+            options: [
+              'A. glycemic index burden',
+              'B. bioactive compounds',
+              'C. mortality in various cancers',
+              'D. cardiovascular disease',
+              'E. prolonged inflammatory'
+            ],
+            correctIndex: 0,
+            explanation: 'Biji-bijian utuh, kacang-kacangan, dan polong-polongan menurunkan beban indeks glikemik ("glycemic index burden").'
+          },
+          {
+            number: 12,
+            question: 'Factors such as age, smoking, sedentary behaviour, obesity, hormonal changes, stress and irregular sleep patterns are mentioned in Text 1 to',
+            options: [
+              'A. explain why some people recover more slowly from injuries than others',
+              'B. show that chronic inflammation is more common in older adults only',
+              'C. emphasize the genetic causes of chronic inflammation',
+              'D. argue that lifestyle factors are less important than diet in causing inflammation',
+              'E. illustrate how modern lifestyles can contribute to inflammation in the body'
+            ],
+            correctIndex: 4,
+            explanation: 'Faktor-faktor tersebut menunjukkan bagaimana gaya hidup dan kondisi tertentu dapat berkontribusi terhadap inflamasi.'
+          },
+          {
+            number: 13,
+            question: 'Based on information in Text 2, what can be inferred about people who adhere to specific diets, such as the carnivore diet?',
+            options: [
+              'A. They are unlikely to get enough bioactive compounds that help reduce inflammation.',
+              'B. They probably consume a wide range of fruits and vegetables daily.',
+              'C. They are following the same principles as traditional Mediterranean diets.',
+              'D. They tend to balance their meals with unsaturated fats and whole grains.',
+              'E. They are at a lower risk of chronic inflammation compared to others.'
+            ],
+            correctIndex: 0,
+            explanation: 'Senyawa bioaktif pelindung banyak bersumber dari buah, sayur, dan pangan nabati sehingga berisiko kurang tercukupi bila meniadakannya.'
+          },
+          {
+            number: 14,
+            question: 'What is the relationship between the last paragraph of Text 1 and the rest of the passage?',
+            options: [
+              'A. It summarizes all the ideas previously mentioned in a single statement.',
+              'B. It contradicts the earlier explanation by claiming inflammation is mostly dietary.',
+              'C. It focuses on treatments for inflammation rather than its causes.',
+              'D. It provides additional causes of inflammation that complement the earlier discussion.',
+              'E. It introduces a completely new topic unrelated to inflammation.'
+            ],
+            correctIndex: 3,
+            explanation: 'Paragraf terakhir melengkapi pembahasan dengan menambahkan faktor penyebab inflamasi kronis terkait gaya hidup dan pola makan.'
+          }
+        ]
+      },
+      {
+        id: 'mipy7-s3',
+        tabLabel: 'MIPY #7 • Teks 3–4 (15–20)',
+        toLabel: 'TO MIPY #7 (@fairysenduka)',
+        rangeLabel: 'Polarization & Partisan Sorting • Soal 15–20',
+        source: 'The Conversation',
+        meta: '2 Texts • ~3.5 min read',
+        title: 'Online Polarization, Echo Chambers, and Partisan Sorting',
+        subtitle: 'Dinamika interaksi daring, polarisasi afektif, serta bagaimana pencarian informasi memperkuat keyakinan.',
+        passages: [
+          {
+            label: 'Text 3',
+            paragraphs: [
+              'The hope of the world wide web, according to its creator Tim Berners-Lee, was that it would make communication easier, bring knowledge to all, and strengthen democracy and connection. Instead, <span class="clue-mark">it</span> seems to be driving us apart into increasingly small and angry splinter groups. Why? We have commonly blamed online <span class="clue-mark">echo chambers</span>, digital spaces filled with people who largely share the same beliefs or filter bubbles, the idea that algorithms tend to show us content we are likely to agree with.',
+              'However, these concepts have both been challenged by a number of studies. A 2022 study led by one of us (Dana), which tracked the social media behaviours of ten respondents, found people often engage with content they disagree with even going so far as to seek it out. When an individual engages with a disagreeable post on social media – whether it\'s "rage bait" or something else that offends you - it drives income for the platform. <span class="clue-mark">But on a societal scale, it drives antisocial outcomes.</span>',
+              'One of the worst of these outcomes is "affective polarisation", where we like people who think similarly to us, and dislike or resent people who hold different views. Research and global surveys both show this form of polarisation is growing across the world. Changing the economics of social media platforms would likely reduce online polarisation. But this won\'t be possible without intervention from governments, and each of us.'
+            ],
+            footnote: '(Adapted from https://theconversation.com/)'
+          },
+          {
+            label: 'Text 4',
+            paragraphs: [
+              'Online, we can be influenced by the opinions of people we agree or disagree with even on topics we had previously been neutral towards. For instance, if there\'s an influencer you admire, and they express a view on a new law you hadn\'t thought much about, you\'re more likely to adopt their viewpoint on it. When this happens on a large scale, it gradually separates us into ideological tribes that disagree on multiple issues: a phenomenon known as "partisan sorting".',
+              'Research shows our encounters on social media can lead to us developing new views on a topic. It also shows how any searches we do to get more insight can solidify these emerging views, as the results are likely to contain the same language as the original post that gave us the view in the first place.',
+              'For example, if you see a post that inaccurately claims taking paracetamol during pregnancy will give your baby autism, and you search for other posts using the key words "paracetamol pregnancy autism", you will probably get more of the same. <span class="clue-mark">Being in a heightened emotional state has been linked to higher susceptibility to believing false or "fake" content.</span>'
+            ],
+            footnote: '(Adapted from https://theconversation.com/)'
+          }
+        ],
+        questions: [
+          {
+            number: 15,
+            question: 'The word it in "Instead, it seems to be driving us apart into increasingly small and angry splinter groups." refers to',
+            options: ['A. the world wide web', 'B. strong democracy', 'C. easy communication', 'D. knowledge to all', 'E. the hope of the world wide web'],
+            correctIndex: 0,
+            explanation: 'Kata ganti "it" merujuk pada the world wide web.'
+          },
+          {
+            number: 16,
+            question: 'What does the phrase echo chambers mean based on Text 3?',
+            options: [
+              'A. Digital spaces where people repeatedly hear opinions that are similar to their own.',
+              'B. Chat rooms where people debate controversial issues openly.',
+              'C. Online platforms where users listen to podcasts about current events.',
+              'D. Websites that focus on reporting verified and balanced information.',
+              'E. Social media features that allow people to communicate instantly.'
+            ],
+            correctIndex: 0,
+            explanation: '"Echo chambers" adalah ruang digital tempat pengguna berinteraksi dengan orang-orang yang berpandangan serupa.'
+          },
+          {
+            number: 17,
+            question: 'According to Text 3, what is the consequence when an individual interacts with offensive content on a societal scale?',
+            options: [
+              'A. It increases revenue for social media companies and promotes healthy debate.',
+              'B. It leads to reduced engagement among users on the same platform.',
+              'C. It results in stronger government control over online spaces.',
+              'D. It contributes to antisocial outcomes and greater division among people.',
+              'E. It encourages users to avoid disagreeable opinions in the future.'
+            ],
+            correctIndex: 3,
+            explanation: 'Pada skala masyarakat, interaksi tersebut memicu dampak antisosial dan perpecahan/polarisasi.'
+          },
+          {
+            number: 18,
+            question: 'Which statement is TRUE based on information in both passages?',
+            options: [
+              'A. Both texts state that algorithms are the only cause of online polarisation.',
+              'B. Both texts show that our online actions can affect how we form and reinforce beliefs.',
+              'C. Both texts claim that social media users rarely engage with disagreeable opinions.',
+              'D. Both texts suggest that partisan sorting has decreased due to better information access.',
+              'E. Both texts argue that fake content is usually ignored by most internet users.'
+            ],
+            correctIndex: 1,
+            explanation: 'Kedua teks menunjukkan tindakan/interaksi daring pengguna memengaruhi pembentukan dan penguatan keyakinan.'
+          },
+          {
+            number: 19,
+            question: 'According to Text 4, .... is associated with an increased vulnerability to believing false or "fake" information.',
+            options: [
+              'A. repeatedly searching for the same keywords online',
+              'B. admiring an influencer with strong opinions',
+              'C. being in a heightened emotional state',
+              'D. encountering neutral information on social media',
+              'E. avoiding posts with controversial language'
+            ],
+            correctIndex: 2,
+            explanation: 'Kondisi emosi yang memuncak ("being in a heightened emotional state") berkaitan dengan kerentanan lebih tinggi mempercayai informasi palsu.'
+          },
+          {
+            number: 20,
+            question: 'What is the relationship between Text 3 and Text 4?',
+            options: [
+              'A. Text 3 focuses on how online interactions create division, while Text 4 explains how they shape individual beliefs.',
+              'B. Text 3 explains the technical side of algorithms, while Text 4 criticises online political movements.',
+              'C. Text 3 supports the benefits of social media use, while Text 4 opposes it completely.',
+              'D. Text 3 and Text 4 both describe how echo chambers protect people from misinformation.',
+              'E. Text 3 and Text 4 present unrelated discussions about online communication.'
+            ],
+            correctIndex: 0,
+            explanation: 'Text 3 menyoroti terciptanya perpecahan sosial, sedangkan Text 4 menguraikan pembentukan pandangan/keyakinan individu.'
+          }
+        ]
+      },
+
+      // ==================== 3. TO MIPY #12 ====================
+      {
+        id: 'mipy12-s1',
+        tabLabel: 'MIPY #12 • Teks 1 (1–7)',
+        toLabel: 'TO MIPY #12 (@fairysenduka)',
+        rangeLabel: 'Thread Traditional Dance • Soal 1–7',
+        source: 'Forum Discussion • Feb 4, 2025',
+        meta: '6 Forum Posts • ~3 min read',
+        title: 'Tradition vs. Adaptation in Learning Traditional Dance',
+        subtitle: 'Diskusi nilai budaya, adaptasi modern, dan pelestarian tarian tradisional di kalangan generasi muda.',
+        forumPosts: [
+          {
+            author: 'Amira',
+            date: '08:17 AM, Feb 4, 2025',
+            isOP: true,
+            text: 'I joined a Javanese dance class last month. It looks <span class="clue-mark">serene</span>, but my legs tremble after holding bent postures for too long. Friends laugh, saying I should do Zumba instead it\'s "modern" and "useful." Yet when I move slowly across the floor, I sense a rhythm older than me, like carrying fragments of history in my body.'
+          },
+          {
+            author: 'Ravi',
+            date: '09:05 AM, Feb 4, 2025',
+            text: "Amira, you're describing what we teachers emphasize: traditional dance is storytelling, not fitness. Every angle of the wrist, every deliberate pause, carries values like humility, patience, and respect. Outsiders call it rigid, but without structure, the dance becomes hollow. We're not training athletes-we're transmitting memory."
+          },
+          {
+            author: 'Eka_W',
+            date: '10:19 AM, Feb 4, 2025',
+            text: 'Ravi, I get the need for structure, but when my school group blended Saman with hip-hop beats, students who used to ignore us suddenly wanted to join. Purists scolded us for "corrupting tradition," yet teenagers finally cared. Isn\'t that also a form of preservation-keeping it alive by reshaping it?'
+          },
+          {
+            author: 'Jules99',
+            date: '11:02 AM, Feb 4, 2025',
+            text: "I don't know much about dance, but honestly, schools should spend more hours on financial literacy. Cultural things are fine, but what's the use if graduates can't budget or save? Anyway, glad you're all passionate it's just not where I'd put my priorities."
+          },
+          {
+            author: 'Prof. Lestari',
+            date: '01:36 PM, Feb 4, 2025',
+            text: 'Eka raises a valid point, even if Jules drifted off-topic. From an anthropological lens, tradition without flexibility risks irrelevance, while constant reinvention risks emptiness. Dance encodes cooperation in groups, self-mastery in solos, even cosmological balance. <span class="clue-mark">If we fossilize it, the youth abandon it.</span> If we modernize recklessly, we strip it of meaning. Perhaps the answer is to teach people the "why" before remixing, so change feels like continuity, not rupture.'
+          },
+          {
+            author: 'Maya',
+            date: '03:45 PM, Feb 4, 2025',
+            text: 'Reading this thread makes me realize how much I\'ve taken my grandmother\'s dances for granted. She performed Sundanese jaipongan at village festivals, but I never paid attention-I thought it was "old people\'s stuff." Now I regret not learning from her. Maybe schools should create mentorship programs where elders teach directly, so the knowledge doesn\'t fade away.'
+          }
+        ],
+        questions: [
+          {
+            number: 1,
+            question: 'What is the main topic of the thread?',
+            options: [
+              'A. The challenges and cultural values rooted in learning traditional dance',
+              'B. How modern physical activities like Zumba are more beneficial than traditional ones',
+              'C. Whether schools should prioritize financial literacy instead of cultural subjects',
+              'D. The debate over preserving authenticity versus adapting traditional dance to modern tastes',
+              'E. The reasons young people reject old customs and turn to contemporary entertainment'
+            ],
+            correctIndex: 3,
+            explanation: 'Topik utama berpusat pada perdebatan menjaga keaslian/struktur tradisi vs menyesuaikannya dengan konteks modern.'
+          },
+          {
+            number: 2,
+            question: 'The word it in the sentence "If we fossilize it, the youth abandon it." (from Prof. Lestari\'s comment) refers to',
+            options: ['A. culture', 'B. discipline', 'C. tradition', 'D. dance', 'E. authenticity'],
+            correctIndex: 2,
+            explanation: 'Kata ganti "it" merujuk pada tradisi ("tradition").'
+          },
+          {
+            number: 3,
+            question: "The word serene as used in Amira's post is closest in meaning to",
+            options: ['A. calm', 'B. restless', 'C. chaotic', 'D. noisy', 'E. hurried'],
+            correctIndex: 0,
+            explanation: '"Serene" berarti tenang atau damai (calm).'
+          },
+          {
+            number: 4,
+            question: 'Who argued that traditional dance should be understood as storytelling that transmits values, not just as physical exercise?',
+            options: ['A. Amira', 'B. Ravi', 'C. Eka W', 'D. Jules99', 'E. Prof. Lestari'],
+            correctIndex: 1,
+            explanation: 'Ravi menekankan tari tradisional sebagai penceritaan dan pewarisan nilai, bukan sekadar kebugaran fisik.'
+          },
+          {
+            number: 5,
+            question: "Based on Prof. Lestari's comment, which inference can be reasonably drawn?",
+            options: [
+              'A. She believes that youth should abandon traditional dance for more modern forms.',
+              'B. She thinks that tradition should never be altered, no matter the context.',
+              'C. She advocates for a balanced approach where tradition and innovation coexist.',
+              'D. She believes that cultural traditions are irrelevant in the modern world.',
+              'E. She thinks that cultural traditions should remain unchanged to preserve their meaning.'
+            ],
+            correctIndex: 2,
+            explanation: 'Prof. Lestari mendorong keseimbangan antara menjaga makna/akar tradisi dan melakukan pembaruan.'
+          },
+          {
+            number: 6,
+            question: 'What is the author\'s tone toward the preservation of traditional dance in the modern era?',
+            options: [
+              'A. Neutral and detached',
+              'B. Critical and dismissive',
+              'C. Supportive and reflective',
+              'D. Optimistic and carefree',
+              'E. Sarcastic and mocking'
+            ],
+            correctIndex: 2,
+            explanation: 'Nada diskusi bersifat mendukung pelestarian sekaligus reflektif (supportive and reflective).'
+          },
+          {
+            number: 7,
+            question: 'What solution does Maya propose to preserve traditional dance knowledge?',
+            options: [
+              'A. Elders should teach the younger generation directly through mentorship programs.',
+              'B. Traditional dances should be performed only in rural areas to maintain authenticity.',
+              'C. Schools should focus more on teaching modern dance styles.',
+              'D. Dance classes should be reduced in schools to make room for other subjects.',
+              'E. Traditional dances should be recorded and taught through online platforms.'
+            ],
+            correctIndex: 0,
+            explanation: 'Maya mengusulkan program mentorship agar tetua/senior mengajar generasi muda secara langsung.'
+          }
+        ]
+      },
+      {
+        id: 'mipy12-s2',
+        tabLabel: 'MIPY #12 • Teks 1–2 (8–14)',
+        toLabel: 'TO MIPY #12 (@fairysenduka)',
+        rangeLabel: 'Mamba Venom & Broad Antivenom • Soal 8–14',
+        source: 'ScienceDaily',
+        meta: '2 Texts • ~4 min read',
+        title: 'Two-Stage Mamba Paralysis and Broad-Spectrum Antivenom',
+        subtitle: 'Mekanisme kelumpuhan dua tahap akibat bisa mamba serta pengembangan antibisa spektrum luas.',
+        passages: [
+          {
+            label: 'Text 1',
+            paragraphs: [
+              'A breakthrough study from The University of Queensland has revealed a dangerous, previously unknown feature of Black Mamba venom, which could change how antivenoms are developed. The research, led by Professor Bryan Fry, showed that the venom of Black Mambas, Western Green Mambas, and Jameson\'s Mambas is more neurologically complex than previously thought. These species attack the nervous system in two stages, causing both flaccid paralysis and spastic paralysis.',
+              '<span class="clue-mark">The initial effect of the venom is flaccid paralysis caused by postsynaptic neurotoxicity, which can be treated by current antivenoms. However, the study found that the venom also causes a second stage of paralysis through presynaptic toxicity.</span> This secondary effect leads to painful, uncontrollable muscle spasms after the initial treatment, a phenomenon previously thought to occur only with the Eastern Green Mamba. The discovery explains why some patients improve initially with antivenom, regaining muscle function, only to later experience painful spasms. The venom blocks nerve signals, but after the antivenom neutralizes the first effect, the overstimulation of muscles leads to spasms',
+              '<span class="clue-mark">This finding resolves a long-standing mystery and emphasizes the need for new antivenoms that can target both types of paralysis.</span> The research also shows variations in venom potency depending on the species\' geographic location, particularly in Black Mambas from Kenya and South Africa. The study\'s findings are crucial for improving treatment and survival rates, as mamba bites are responsible for 30,000 deaths annually in sub-Saharan Africa.'
+            ],
+            footnote: '(Adapted from https://www.sciencedaily.com/)'
+          },
+          {
+            label: 'Text 2',
+            paragraphs: [
+              'A breakthrough study published in Cell has led to the development of the most broadly effective antivenom to date, capable of providing protection against the venom of several highly lethal snake species, including the black mamba, king cobra, and tiger snakes, in mouse trials. This antivenom combines protective antibodies and a small molecule inhibitor, and <span class="clue-mark">it</span> paves the way for a universal antiserum. Traditional antivenom production involves immunizing animals such as horses or sheep with venom from individual snake species, but this method often results in adverse reactions and is species-specific.',
+              '<span class="clue-mark">The new antivenom\'s development began with a unique case of a human donor, Tim Friede, who, over nearly 18 years, exposed himself to escalating venom doses from 16 deadly snake species.</span> Friede\'s self-immunization process led to the generation of antibodies that were effective against multiple snake neurotoxins. This rare immune history provided the foundation for the development of a broad-spectrum antivenom.',
+              'The team tested the antivenom using a panel of 19 of the World Health Organization\'s deadliest snakes, including mambas, cobras, and kraits. By isolating antibodies from Friede\'s blood, researchers created a cocktail that provided full protection against 13 species and partial protection against others. The cocktail consists of two antibodies, LNX-D09 and SNX-B03, and a small molecule, varespladib, which together provide broad protection.',
+              'With successful results in mouse models, the researchers are now planning field trials, starting with dogs in <span class="clue-mark">veterinary</span> clinics in Australia. The long-term goal is to develop antivenoms targeting both elapid and viper snake species and to seek support from governments, pharmaceutical companies, and philanthropic organizations for mass production and clinical development.'
+            ],
+            footnote: '(Adapted from https://www.sciencedaily.com/)'
+          }
+        ],
+        questions: [
+          {
+            number: 8,
+            question: 'What treatment is likely needed to address the two-stage paralysis caused by the venom of Black Mambas, Western Green Mambas, and Jameson\'s Mambas?',
+            options: [
+              'A. New antivenoms targeting both postsynaptic and presynaptic toxicity',
+              'B. Improved geographical mapping of snake species',
+              'C. Regional public health campaigns for snakebite prevention',
+              'D. Development of specific treatments for each snake species',
+              'E. Training program for medical personnel in sub-Saharan Africa'
+            ],
+            correctIndex: 0,
+            explanation: 'Diperlukan antibisa baru yang menargetkan toksisitas postsinaptik maupun prasinaptik.'
+          },
+          {
+            number: 9,
+            question: 'What is the main idea of Text 1?',
+            options: [
+              'A. The development of antivenoms is effective in treating paralysis caused by the venom of the Mambas.',
+              'B. The venom of Black Mambas causes both flaccid and spastic paralysis, which complicates treatment.',
+              'C. Black Mamba venom has a complex neurological impact that requires the development of new antivenoms.',
+              'D. Black Mamba venom only causes flaccid paralysis, which can be treated with antivenoms.',
+              'E. There are no differences in the venom effects across different Black Mamba species.'
+            ],
+            correctIndex: 2,
+            explanation: 'Gagasan utama Text 1 adalah efek neurologis kompleks bisa mamba yang menuntut pengembangan antibisa baru.'
+          },
+          {
+            number: 10,
+            question: 'The word veterinary in "The researchers are now planning field trials, starting with dogs in veterinary clinics in Australia" means',
+            options: [
+              'A. related to animal health and treatment',
+              'B. pertaining to farm management and livestock',
+              'C. concerned with animal behavior and training',
+              'D. related to animal breeding and genetics',
+              'E. involving wild animal conservation'
+            ],
+            correctIndex: 0,
+            explanation: '"Veterinary" berhubungan dengan kesehatan dan pengobatan hewan.'
+          },
+          {
+            number: 11,
+            question: 'The word it in Text 2 paragraph 1 means',
+            options: [
+              'A. the breakthrough study',
+              'B. the small molecule inhibitor',
+              'C. the antivenom',
+              'D. the protective antibodies',
+              'E. the universal antiserum'
+            ],
+            correctIndex: 2,
+            explanation: '"It" merujuk pada antibisa baru ("This antivenom").'
+          },
+          {
+            number: 12,
+            question: 'The mention of the human donor, Tim Friede, in Text 2 is to',
+            options: [
+              'A. explain why self-immunization is key for everyone to developing their own antivenom',
+              'B. highlight the start of the groundwork for developing a wide-ranging antivenom',
+              'C. show the personal risks involved in the development of antivenoms',
+              'D. illustrate how the donor\'s blood contributed to making the cocktail more potent',
+              'E. emphasize the challenges of human self-immunization with deadly venom'
+            ],
+            correctIndex: 1,
+            explanation: 'Kasus imunisasi Tim Friede menjadi fondasi awal pengembangan antibisa spektrum luas.'
+          },
+          {
+            number: 13,
+            question: 'Which statement is TRUE about the development of the broad-spectrum antivenom mentioned in Text 2?',
+            options: [
+              'A. The development of the antivenom was solely based on venom from a single snake species.',
+              'B. The antivenom uses only one type of antibody for protection.',
+              'C. Tim Friede\'s self-immunization with venom contributed to the development of the antivenom.',
+              'D. The antivenom was tested only on dogs in Australia.',
+              'E. The team only tested the antivenom on venom from snakes found in Europe.'
+            ],
+            correctIndex: 2,
+            explanation: 'Antibodi dari darah Tim Friede setelah imunisasi diri menjadi bagian penting dalam pembuatan koktail antibisa.'
+          },
+          {
+            number: 14,
+            question: 'How do Text 1 and Text 2 present similar ideas, and in what ways do they differ?',
+            options: [
+              'A. Both texts emphasize the need for new antivenoms, but Text 1 focuses on the specific challenge of mamba venom and its two-stage paralysis, while Text 2 focuses on the development of a broad-spectrum antivenom using a human donor\'s immune history.',
+              'B. Both texts highlight the problem of venom-induced paralysis, but Text 1 argues for the development of specific treatments for each type of snake, while Text 2 suggests a universal solution to treat venom from multiple species.',
+              'C. Both texts discuss antivenoms, but Text 1 describes a detailed study of mamba venom\'s neurological effects, while Text 2 explains the process of creating a new antivenom through animal immunization.',
+              'D. Both texts stress the importance of treating snake bites, but Text 1 emphasizes regional variations in venom potency, while Text 2 focuses on the global need for a universal antivenom.',
+              'E. Both texts explain the dangers of snake venom, but Text 1 discusses the role of venom in causing both flaccid and spastic paralysis, while Text 2 elaborates on the specific snake species that the new antivenom can protect against.'
+            ],
+            correctIndex: 0,
+            explanation: 'Keduanya menekankan kebutuhan antibisa baru dengan fokus yang berbeda: kelumpuhan dua tahap mamba vs antibisa spektrum luas berbasis donor manusia.'
+          }
+        ]
+      },
+      {
+        id: 'mipy12-s3',
+        tabLabel: 'MIPY #12 • Teks 3–4 (15–20)',
+        toLabel: 'TO MIPY #12 (@fairysenduka)',
+        rangeLabel: 'Traditional Attire & Artist Fashion • Soal 15–20',
+        source: 'Medium',
+        meta: '2 Texts • ~3.5 min read',
+        title: 'Cultural Heritage in Traditional Clothing and Artist-Designed Apparel',
+        subtitle: 'Makna identitas pada busana tradisional serta kebangkitan busana rancangan seniman.',
+        passages: [
+          {
+            label: 'Text 3',
+            paragraphs: [
+              'Traditional clothing is an important aspect of cultural heritage that reflects the history, identity, and values of a community. In this article, we\'ll explore the emotional and cultural significance of traditional clothing from around the world, highlighting the diversity and richness of human culture. Traditional clothing isn\'t just a matter of style or tradition it\'s often deeply intertwined with emotions and feelings. For example, the colorful kente cloth from Ghana isn\'t just a beautiful fabric it\'s also a symbol of national pride and identity. Similarly, the embroidered habesha kemis from Ethiopia is a symbol of elegance, grace, and respect. When people wear traditional clothing, they often feel a sense of connection to their community and heritage.',
+              'Traditional clothing is also an important reflection of a community\'s cultural values and history. <span class="clue-mark">In Japan, the kimono is a symbol of grace, elegance, and beauty, and is worn for important events such as weddings and tea ceremonies.</span> In India, the saree is a traditional garment that has been worn for centuries and is still popular today for weddings and formal events. <span class="clue-mark">The tartan kilt in Scotland is a symbol of Scottish identity, and is often worn for formal events such as weddings and graduations.</span> Each garment is unique, but they all share the common thread of cultural significance.',
+              'To further understand the emotional and cultural significance of traditional clothing, we also spoke to scholars and experts in the field. Dr. Emily Hanna, a cultural anthropologist, shared her insights on the topic: "<span class="clue-mark">Traditional clothing is a way for people to connect with their cultural heritage and to express their identity.</span> When people wear these garments, they\'re not just making a fashion statement they\'re making a statement about who they are and where they come from."'
+            ],
+            footnote: '(Adapted from https://medium.com/)'
+          },
+          {
+            label: 'Text 4',
+            paragraphs: [
+              'Artistry and fashion are connecting on a level we have never seen, transforming with the rise of artist-designed apparel. In a world long dominated by conformity or the fashion industry, artists, tech, and apparel are concocting alternatives we haven\'t seen before. With the non-stop new tech, this seems to be one of the more positive areas that are benefiting. It is breaking free from traditional norms and boundaries. These unique creations are breaking into a space where they are starting to challenge the status quo. Doing so by infusing garments with creativity, individuality, and a distinct artistic vision.',
+              'While mass-produced clothing that follows trends and caters to the masses has soured some, for many artist-designed apparel offers a refreshing perspective that celebrates originality and self-expression while sometimes mixing with the fast fashion world. However, artists are using clothing, shoes, and almost everything possible to use each piece to tell a story or create a new layer of individuality in apparel. Each design is a reflection of the artist\'s unique style, inspirations, and emotions. This personalized touch not only sets artist-designed apparel apart but also creates a deeper connection between the consumer and the clothing. Which brands like Nike are loving, and using it to create limited edition kicks at a crazy high markup. But that\'s one end of the spectrum.',
+              'On the other end, artist-designed apparel challenges traditional fashion norms by challenging fashion norms. Then more statement-style pieces are flooding Etsy that promote diversity and movements. What truly makes this interesting is how artists from different backgrounds, cultures, and experiences are now able to create their own platform, and brand and be able to showcase their talent and creativity, resulting in a new style of designs that are definitive of authenticity. This diverse representation in fashion challenges the narrow standards of beauty and style, promoting a more realistic and natural look flowing into wardrobes.'
+            ],
+            footnote: '(Adapted from https://medium.com/)'
+          }
+        ],
+        questions: [
+          {
+            number: 15,
+            question: 'Which of the following statements best restates this sentence? "In Japan, the kimono is a symbol of grace, elegance, and beauty, and is worn for important events such as weddings and tea ceremonies."',
+            options: [
+              'A. In Japan, the kimono is worn to convey beauty and refinement for key celebrations such as weddings and parties.',
+              'B. The kimono in Japan is regarded as a symbol of elegance and aesthetic charm and is commonly worn during significant occasions like weddings and tea parties.',
+              'C. The kimono in Japan represents sophistication and is customarily worn for ceremonial events like family gatherings and tea rituals.',
+              'D. In Japan, the kimono is an emblem of elegance, typically worn for formal occasions, such as weddings and special gatherings.',
+              'E. The kimono in Japan is worn at cultural events, representing beauty, grace, and societal importance.'
+            ],
+            correctIndex: 1,
+            explanation: 'Opsi B paling sesuai dengan makna keanggunan/keindahan estetika kimono dan acara pentingnya (pernikahan serta upacara/jamuan teh).'
+          },
+          {
+            number: 16,
+            question: "Based on an expert's viewpoint in Text 3, what is one key cultural significance of traditional clothing?",
+            options: [
+              'A. It is often worn to make a fashion statement rather than reflect cultural values.',
+              'B. It is mainly used for daily activities rather than ceremonial purposes.',
+              'C. It is typically designed to show off wealth and social status.',
+              'D. It is worn exclusively by the elderly to represent traditional values.',
+              'E. It helps individuals connect with their heritage and express their identity.'
+            ],
+            correctIndex: 4,
+            explanation: 'Busana tradisional membantu individu terhubung dengan warisan budaya dan mengekspresikan identitas diri.'
+          },
+          {
+            number: 17,
+            question: 'What is the main idea of Text 4?',
+            options: [
+              'A. The rise of artist-designed apparel, its impact on the fashion industry, and how it challenges traditional fashion norms by promoting individuality and creativity.',
+              'B. The development of new fashion trends, particularly in mass-produced clothing, and their influence on modern consumer behavior.',
+              'C. Collaboration between artists and major brands in creating exclusive clothing that is only available in limited editions.',
+              'D. A comparison between traditional clothing designs and artist-designed pieces in response to the current fashion market.',
+              'E. The role of social media in promoting fashion trends and its effect on global clothing brands.'
+            ],
+            correctIndex: 0,
+            explanation: 'Text 4 membahas kebangkitan busana rancangan seniman dan bagaimana hal itu menantang norma mode konvensional lewat kreativitas dan individualitas.'
+          },
+          {
+            number: 18,
+            question: 'Why does the author of Text 3 mention the Tartan Kilt?',
+            options: [
+              'A. To explain the history of Scotland',
+              'B. To compare the Tartan Kilt with the kimono',
+              'C. To show how traditional clothing reflects national identity',
+              'D. To describe the materials used in making the Tartan Kilt',
+              'E. To highlight the fashion trends in Scotland'
+            ],
+            correctIndex: 2,
+            explanation: 'Tartan kilt disebut sebagai simbol identitas Skotlandia.'
+          },
+          {
+            number: 19,
+            question: 'According to the two texts, which of the following will most likely happen in the future?',
+            options: [
+              'A. Traditional clothing will become less relevant as mass-produced fashion takes over.',
+              'B. Artist-designed apparel will continue to dominate the fashion world by integrating elements from traditional clothing to further emphasize individuality and self-expression.',
+              'C. Traditional clothing and mass-produced fashion will gradually intertwine, dissolving the boundaries between heritage and factory lines.',
+              'D. Traditional clothing will become more popular and be worn at all modern events.',
+              'E. Fashion will return to uniformity, focusing on mass market trends without prioritizing individuality or self-expression.'
+            ],
+            correctIndex: 1,
+            explanation: 'Opsi B selaras dengan penekanan ekspresi diri, keunikan, dan keberagaman latar budaya pada busana rancangan seniman.'
+          },
+          {
+            number: 20,
+            question: 'Which statement is TRUE regarding the similarity between Text 3 and Text 4?',
+            options: [
+              'A. Both Text 3 and Text 4 discuss the impact of mass-produced fashion on the popularity of traditional clothing.',
+              'B. Both Text 3 and Text 4 emphasize the importance of technology in the development of traditional clothing and fashion trends.',
+              'C. Both Text 3 and Text 4 focus on the decline of traditional clothing due to the rise of modern, artist-designed apparel.',
+              'D. Both Text 3 and Text 4 explore the role of traditional clothing in expressing personal identity and cultural heritage.',
+              'E. Both Text 3 and Text 4 highlight the importance of individual expression in clothing, whether through traditional attire or artist-designed fashion.'
+            ],
+            correctIndex: 4,
+            explanation: 'Keduanya menyoroti pentingnya ekspresi individual melalui busana, baik pakaian tradisional maupun rancangan seniman.'
+          }
+        ]
+      },
+
+      // ==================== 4. TO MIPY #5 ====================
+      {
+        id: 'mipy5-s1',
+        tabLabel: 'MIPY #5 • Teks 1 (1–7)',
+        toLabel: 'TO MIPY #5 (@fairysenduka)',
+        rangeLabel: 'Thread Ticket Scam • Soal 1–7',
+        source: 'Forum Discussion • Sep 15–16, 2025',
+        meta: '6 Forum Posts • ~3 min read',
+        title: 'Getting Scammed Buying Concert Tickets Online: Next Steps & Tips',
+        subtitle: 'Clara meminta saran setelah tertipu tiket konser daring; anggota forum berbagi langkah pelaporan dan pencegahan penipuan.',
+        forumPosts: [
+          {
+            author: 'Clara J.',
+            date: 'Posted on Sept 15, 2025, 7:42 PM',
+            isOP: true,
+            text: 'I just realized I got scammed buying concert tickets online-fake seller, vanished after payment. I feel stupid, but also angry. Has anyone else gone through this? What should I do now besides reporting to my bank? Any tips to avoid this in the future?'
+          },
+          {
+            author: 'Marcus L.',
+            date: 'Posted on Sept 16, 2025, 10:12 AM',
+            text: "Clara, I've been there. I lost money on a gaming console last year. What I learned: even if your bank can't refund you, filing a report is still worth it. I went to my bank and also logged a complaint with the police. They didn't catch the scammer, but the record mattered when several victims point to the same account or name, it helps build a stronger case. It feels like shouting into the void, but the more documented evidence there is, the harder it becomes for scammers to stay hidden. Sometimes banks or law enforcement revisit those records if new complaints line up."
+          },
+          {
+            author: 'Anita R.',
+            date: 'Posted on Sept 16, 2025, 10:26 AM',
+            text: "I'm really sorry this happened, Clara. Marcus is right-the trail helps beyond the single incident. On a practical level, check what personal information you shared. Even something small like your email and phone can be resold in scammer forums. I advise you to freeze your card if you typed it anywhere unusual and run a quick dark web check if possible. For future protection, use platforms with escrow or payment guarantees. PayPal, for instance, often sides with the buyer when evidence is clear. The safer you make transactions, the fewer loopholes scammers have to exploit."
+          },
+          {
+            author: 'George W.',
+            date: 'Posted on Sept 16, 2025, 10:47 AM',
+            text: 'Personally, I just avoid online shopping altogether. Too many ads, too many people trying to sell you things you don\'t need. Honestly, I think influencers play a role in all this-maybe not directly scamming, but creating that same atmosphere of pressure and FOMO. Ban them, and half the scam culture disappears.'
+          },
+          {
+            author: 'Lydia P.',
+            date: 'Posted on Sept 16, 2025, 11:03 AM',
+            text: "Avoiding online shopping altogether isn't realistic for most of us. From a legal perspective, reporting beyond your bank is key. In my consumer law seminar, we studied how agencies like the FTC (in the U.S.) or OJK in Indonesia handle complaints. While individuals rarely get direct <span class='clue-mark'>restitution</span>, grouped complaints shape investigations and policy updates. So yes, you may not get your money back, but adding your case strengthens broader consumer protections."
+          },
+          {
+            author: 'Daniel K.',
+            date: 'Posted on Sept 16, 2025, 11:20 AM',
+            text: 'Honestly, I think the biggest mistake people make-including me in the past is ignoring red flags. I once almost wired money for cheap plane tickets but pulled back when the seller pushed me to "act immediately." Looking back, every scam I\'ve seen has that sense of urgency. They exploit our fear of missing out. It may sound harsh, but part of avoiding scams is accepting a level of cynicism online. If something feels rushed, inflated, or overly polished, I close the tab. That mindset has saved me countless headaches.'
+          }
+        ],
+        questions: [
+          {
+            number: 1,
+            question: 'What concern does Clara J. introduce to the discussion?',
+            options: [
+              'A. The lack of trust in influencers promoting online products',
+              'B. The difficulty of getting banks to cooperate with fraud victims',
+              'C. Being scammed when purchasing tickets online',
+              'D. The role of consumer protection agencies in investigating scams',
+              'E. How scammers pressure buyers by creating urgency'
+            ],
+            correctIndex: 2,
+            explanation: 'Clara membuka topik karena mengalami penipuan saat membeli tiket konser secara daring.'
+          },
+          {
+            number: 2,
+            question: 'The word restitution in Lydia P. is closest in meaning to',
+            options: ['A. compensation', 'B. regulation', 'C. restriction', 'D. enforcement', 'E. clarification'],
+            correctIndex: 0,
+            explanation: '"Restitution" berarti ganti rugi atau kompensasi (compensation).'
+          },
+          {
+            number: 3,
+            question: 'Who emphasized the importance of filing a report despite not being able to get a refund?',
+            options: ['A. Clara J.', 'B. Anita R.', 'C. George W.', 'D. Marcus L.', 'E. Daniel K.'],
+            correctIndex: 3,
+            explanation: 'Marcus L. menekankan membuat laporan tetap penting meskipun bank tidak dapat mengembalikan dana.'
+          },
+          {
+            number: 4,
+            question: "According to Daniel K., how do scammers exploit their victim's fear of missing out?",
+            options: [
+              'A. By pretending to be law enforcement officers asking for payment',
+              'B. By advertising fake products at very high prices to seem exclusive',
+              'C. By pushing victims to act quickly before an opportunity disappears',
+              'D. By hacking into bank accounts and stealing funds instantly',
+              'E. By imitating well-known brands to appear trustworthy'
+            ],
+            correctIndex: 2,
+            explanation: 'Penipu mendesak korban agar bertindak cepat sebelum kesempatan habis ("act immediately").'
+          },
+          {
+            number: 5,
+            question: "What can we infer about Lydia P.'s background based on her commentary?",
+            options: [
+              'A. She works as an online seller experienced in scams.',
+              'B. She studies or has knowledge in consumer law.',
+              'C. She works for a bank handling fraud complaints.',
+              'D. She is a scam victim sharing a personal story.',
+              'E. She is an influencer promoting safe shopping practices.'
+            ],
+            correctIndex: 1,
+            explanation: 'Lydia mengacu pada seminar hukum konsumen ("consumer law seminar") serta lembaga FTC dan OJK.'
+          },
+          {
+            number: 6,
+            question: 'Which of the following is FALSE based on the thread?',
+            options: [
+              'A. Marcus filed both a bank complaint and a police report after he was scammed.',
+              'B. Anita suggested that Clara consider freezing her card if she entered its details in an unsafe place.',
+              'C. Lydia mentioned that grouped consumer complaints can influence larger investigations.',
+              'D. George advised Clara to report her scam to the police and the bank.',
+              'E. Daniel shared that scammers often pressure victims to act quickly.'
+            ],
+            correctIndex: 3,
+            explanation: 'George tidak menyarankan melapor ke polisi dan bank; ia justru memilih menghindari belanja daring.'
+          },
+          {
+            number: 7,
+            question: 'What will Clara J. most likely do after reading the others\' commentary?',
+            options: [
+              'A. She will avoid online shopping completely, following George\'s advice.',
+              'B. She will likely report the scam not only to her bank but also to the police and/or a consumer agency.',
+              'C. She will buy future tickets only from influencers she trusts.',
+              'D. She will try to directly confront the scammer to recover her money.',
+              'E. She will ignore the suggestions since it is unlikely she will get her money back.'
+            ],
+            correctIndex: 1,
+            explanation: 'Clara menanyakan langkah selain melapor ke bank, dan saran yang muncul mengarah pada pelaporan ke polisi atau lembaga konsumen.'
+          }
+        ]
+      },
+      {
+        id: 'mipy5-s2',
+        tabLabel: 'MIPY #5 • Teks 1–2 (8–13)',
+        toLabel: 'TO MIPY #5 (@fairysenduka)',
+        rangeLabel: 'Curiosity Reward & ADHD Hypercuriosity • Soal 8–13',
+        source: 'ScienceNews',
+        meta: '2 Texts • ~3.5 min read',
+        title: 'Curiosity Reward Circuits and Hypercuriosity in ADHD',
+        subtitle: 'Mekanisme rasa ingin tahu pada sirkuit penghargaan otak serta hiperkuriositas pada ADHD.',
+        passages: [
+          {
+            label: 'Text 1',
+            paragraphs: [
+              'Scientists aren\'t exactly sure how curiosity operates in the brain, whether neurotypical or neurodiverse. Evidence suggests, though, that <span class="clue-mark">satiating</span> curiosity activates the brain\'s reward circuits in much the same way as satiating hunger.',
+              'In one recent study, hungry lab participants scrolled through pictures of foods, such as fruits, sausage rolls and chocolate. Researchers also piqued participants\' curiosity, for instance by showing them videos of magic tricks. Participants then received their odds of "winning" a depicted food or magic trick solution or losing and receiving an electric shock. Based on those odds, the participants chose whether or not to take the gamble.',
+              'Participants\' desire to satisfy their hunger or curiosity waned as their odds of receiving an electric shock increased to a point. That is, they accepted some risk of a shock for knowledge or food. <span class="clue-mark">Similarly, fMRI brain scans showed people\'s ventral and dorsal striatums lit up while mulling the gamble, the researchers reported in May 2020 in Nature Human Behaviour.</span> Those brain areas are involved in processing reward cues.',
+              '"Our brains do seem to respond in similar ways when we\'re anticipating receiving information that we really want or when we are anticipating receiving chocolate," says Caroline Marvin, who was not involved in that research.'
+            ],
+            footnote: '(Adapted from https://www.sciencenews.org)'
+          },
+          {
+            label: 'Text 2',
+            paragraphs: [
+              'If people with ADHD anticipate delicious information more than others, that could help explain <span class="clue-mark">their</span> difficulties in schools and workplaces, say Le Cunff and others. Anne-Laure Le Cunff is someone with ADHD and was a postdoctoral fellow in the ADHD Lab at King\'s College London. In those quiet spaces, hypercurious students might disrupt the classroom, and hypercurious workers might produce less than colleagues. Particularly in the Western world, the tendency has been to rein in such individuals through behavioral modification or medication, researchers say.',
+              'But dampening impulsivity risks dampening curiosity and its benefits, including improved learning and well-being. The hypercurious employee, for example, maybe "won\'t get great scorecards. But that person\'s tendency to tie together disparate ideas may expand their team\'s universe of ideas.',
+              'For Le Cunff, offhand references to curiosity in ADHD literature led to her theory of hypercuriosity as a hallmark of the condition. With a $220,000 grant, she\'s putting that idea to the test. Through interviews, eye-tracking and brain activity measures, she hopes to challenge the deficits-based narrative around ADHD by exploring how curiosity operates in students. Eventually, she wants to create strategies for educators.',
+              '"When you look at the way people with ADHD learn, and especially if they are hypercurious, they start reading something and they\'re like, \'Ooh what is that? I want to learn about this. What is that? Does it connect to that?\' It looks more like a messy mind map rather than a straight [line]," Le Cunff says. "The problem is when there\'s no space for exploration." In moving away from a deficits-based view, clinicians must also avoid romanticizing ADHD as a superpower.'
+            ],
+            footnote: '(Adapted from https://www.sciencenews.org)'
+          }
+        ],
+        questions: [
+          {
+            number: 8,
+            question: 'What is the main idea of Text 2?',
+            options: [
+              'A. People with ADHD may experience hypercuriosity, which can both disrupt traditional settings and foster creativity.',
+              'B. Curiosity is harmful for students and employees because it distracts them from their main responsibilities.',
+              'C. ADHD should only be managed through behavioral modification or medication in order to ensure productivity.',
+              'D. Le Cunff has proven that ADHD is a superpower that guarantees innovation in learning and workplaces.',
+              'E. Hypercurious employees often fail in their jobs and should not be trusted with important responsibilities.'
+            ],
+            correctIndex: 0,
+            explanation: 'Hiperkuriositas pada penderita ADHD dapat mengganggu ruang kaku sekaligus mendorong kreativitas/gagasan baru.'
+          },
+          {
+            number: 9,
+            question: 'What is the word used in Text 1 satiating synonymous with?',
+            options: ['A. ignoring', 'B. fulfilling', 'C. restricting', 'D. avoiding', 'E. limiting'],
+            correctIndex: 1,
+            explanation: '"Satiating" berarti memenuhi atau memuaskan (fulfilling).'
+          },
+          {
+            number: 10,
+            question: 'What is the author\'s purpose in referencing the May 2020 research published in Nature Human Behaviour?',
+            options: [
+              'A. To show that curiosity and hunger do not activate the same brain areas',
+              'B. To provide evidence that curiosity and hunger engage similar reward circuits in the brain',
+              'C. To argue that curiosity is more dangerous than hunger because it leads to risky decisions',
+              'D. To highlight that electric shocks are an effective way to measure people\'s decision-making',
+              'E. To criticize previous research for failing to connect curiosity with neurological processes'
+            ],
+            correctIndex: 1,
+            explanation: 'Studi fMRI tersebut memberikan bukti bahwa rasa ingin tahu dan rasa lapar mengaktifkan sirkuit penghargaan otak yang serupa.'
+          },
+          {
+            number: 11,
+            question: 'The word their used in the first sentence of Text 2 refers to',
+            options: ['A. difficulties', 'B. people', 'C. information', 'D. people with ADHD', 'E. ADHD'],
+            correctIndex: 3,
+            explanation: '"Their" merujuk pada "people with ADHD".'
+          },
+          {
+            number: 12,
+            question: 'Based on Text 2, what can be inferred about a person with ADHD in the workplace?',
+            options: [
+              'A. They would thrive in any workplace environment regardless of management style.',
+              'B. They should avoid all teamwork since their hypercuriosity prevents collaboration.',
+              'C. They will always outperform neurotypical colleagues in terms of productivity.',
+              'D. They might struggle working with a micromanaging boss who nitpicks every detail.',
+              'E. They are unlikely to face any challenges related to curiosity in structured settings.'
+            ],
+            correctIndex: 3,
+            explanation: 'Pekerja hiperkurios memerlukan ruang eksplorasi dan dapat kesulitan jika dikekang pengawasan mikro yang kaku.'
+          },
+          {
+            number: 13,
+            question: 'What is the relationship between Text 1 and Text 2?',
+            options: [
+              'A. Text 1 explores the neuroscience of curiosity, while Text 2 applies the idea of curiosity to ADHD.',
+              'B. Text 1 argues curiosity has no neurological basis, while Text 2 proves it exists in people with ADHD.',
+              'C. Text 1 and Text 2 both reject the idea that curiosity has any benefits in learning.',
+              'D. Text 1 presents case studies of ADHD, while Text 2 explains how hunger and curiosity are similar.',
+              'E. Text 1 and Text 2 are unrelated because they focus on completely different issues.'
+            ],
+            correctIndex: 0,
+            explanation: 'Text 1 menguraikan neurosains rasa ingin tahu, sedangkan Text 2 menerapkannya pada konteks ADHD.'
+          }
+        ]
+      },
+      {
+        id: 'mipy5-s3',
+        tabLabel: 'MIPY #5 • Teks 1–2 (14–20)',
+        toLabel: 'TO MIPY #5 (@fairysenduka)',
+        rangeLabel: 'Attendance Autonomy & Chronic Absence • Soal 14–20',
+        source: 'Futurity & The Conversation',
+        meta: '2 Texts • ~3.5 min read',
+        title: 'Optional-Mandatory Attendance and Chronic School Absences',
+        subtitle: 'Kebijakan kehadiran opsional-wajib serta dampak dan pendekatan terhadap ketidakhadiran sekolah kronis.',
+        passages: [
+          {
+            label: 'Text 1',
+            paragraphs: [
+              'In one experiment, students were given the choice to make their own attendance <span class="clue-mark">mandatory</span>. Contradicting common faculty beliefs, 90% of students in the initial study chose to do so, committing themselves to attending class reliably or to having their final grades docked. Under this "optional-mandatory attendance" policy, students came to class more reliably than students whose attendance had been mandated. The pattern has held true. In additional studies across five classes that included 60-200 students, 73%-95% opted for mandatory attendance, and at most 10% regretted their decision by the semester\'s end.',
+              '"Like Ulysses, students know they will face significant temptations. By making their attendance mandatory, they exercise self-control over their future behavior," says first author Simon Cullen, assistant professor in the philosophy department at Carnegie Mellon University. "<span class="clue-mark">We are born curious, and we naturally enjoy mastering many challenging learning tasks, but controlling course policies like mandatory attendance can undermine that motivation.</span>"',
+              'According to Cullen, the findings challenge widely held beliefs about student behavior. He continues that many educators worry that given the choice, students would opt for the easiest path possible. However, this study paints a starkly different picture. "Anytime in a class that you give freedom to choose, you give students the feeling of control over their education," says Danny Oppenheimer, a professor in the social and decision sciences and psychology departments and coauthor of the article. "It puts the learning in the students\' hands and increases their motivation."'
+            ],
+            footnote: '(Adapted from https://www.futurity.org/)'
+          },
+          {
+            label: 'Text 2',
+            paragraphs: [
+              'Popular culture is filled with examples of teenagers skipping classes and in films like Ferris Bueller\'s Day Off, this is framed by humour and a gleeful sense of freedom. But Ferris Bueller went back to school the next day without any major impact on his life. This isn\'t the case for many. <span class="clue-mark">Evidence shows worse outcomes for students who miss a lot of school, including lower academic achievement, lower graduation rates, higher rates of interaction with juvenile justice systems, mental and physical health issues and lower employment.</span> And certain life circumstances, such as poverty, increase the risk of chronic school attendance issues.',
+              '<span class="clue-mark">Chronic school attendance problems are usually defined as missing more than 10 percent of school days.</span> School attendance in countries like Canada and Australia is mandatory until between 16 and 18 years of age, depending on the province or territory. There are legal penalties for families whose children are chronically absent from school as well as for students themselves, and possible involvement of child protection services.',
+              'There are many reasons why students miss school. Some because they are disengaged, others because of significant anxiety or mental health and well-being concerns. Some are absent because of frequent experiences of harassment, bullying and racism. Others miss school because they have family responsibilities such as younger siblings, or because of disability-related needs that schools are struggling to support. Students may experience multiple types of school attendance problems, and these may vary over time.',
+              '<span class="clue-mark">Punishing attendance problems fails to address the issues students face, from family responsibilities to barriers related to racism or inadequate support for disabilities.</span> There has been more evidence in recent years of the recognition of the complex, multilayered and flexible approaches necessary to improve school attendance. <span class="clue-mark">There have also been efforts to think about school attendance as more than just "present" or "absent."</span> Are students participating? Are they included? Are they engaged? Are they learning? Many initiatives are still based on simplistic ideas of school attendance and punitive approaches that really don\'t work well in the long run.'
+            ],
+            footnote: '(Adapted from https://theconversation.com/)'
+          }
+        ],
+        questions: [
+          {
+            number: 14,
+            question: 'Which of the following is closest in meaning to the word mandatory as used in Text 1?',
+            options: ['A. optional', 'B. compulsory', 'C. flexible', 'D. tentative', 'E. changeable'],
+            correctIndex: 1,
+            explanation: '"Mandatory" berarti bersifat wajib (compulsory).'
+          },
+          {
+            number: 15,
+            question: 'The main topic of Text 1 is',
+            options: [
+              'A. the importance of student autonomy',
+              'B. the reason behind students being passive',
+              'C. how schools should have total control',
+              'D. solutions to boost student participation',
+              'E. a thought experiment at schools'
+            ],
+            correctIndex: 0,
+            explanation: 'Text 1 berfokus pada pentingnya otonomi/kebebasan memilih siswa dalam meningkatkan komitmen dan motivasi.'
+          },
+          {
+            number: 16,
+            question: 'According to Text 2, what would be indicative of severe school attendance problems?',
+            options: [
+              'A. Having child protection services involved.',
+              'B. Skipping more than 10 exams per semester.',
+              'C. Missing more than 10 consecutive school days.',
+              'D. Being absent for more than 10 percent of school days.',
+              'E. Calling in sick for more than 10 percent of school days.'
+            ],
+            correctIndex: 3,
+            explanation: 'Masalah kehadiran kronis umumnya didefinisikan sebagai absen lebih dari 10 persen hari sekolah.'
+          },
+          {
+            number: 17,
+            question: 'Which of the following statements is TRUE based on Text 2?',
+            options: [
+              'A. Racism is not one of the factors that explains why students miss school.',
+              'B. Punishing attendance problems successfully addresses the issues students face.',
+              'C. Efforts have been made to think about students\' attendance beyond them just showing up or not.',
+              'D. Punitive approaches seem to work really well in the long run.',
+              'E. Most students are disengaged simply because they are lazy.'
+            ],
+            correctIndex: 2,
+            explanation: 'Ada upaya memandang kehadiran lebih luas daripada sekadar hadir atau tidak hadir.'
+          },
+          {
+            number: 18,
+            question: 'Which of the following best paraphrases the sentence below? "Evidence shows worse outcomes for students who miss a lot of school, including lower academic achievement, lower graduation rates, higher rates of interaction with juvenile justice systems, mental and physical health issues and lower employment."',
+            options: [
+              'A. According to research, outcomes for students who miss school are worse, including poorer academic performance, lower graduation rates, increased involvement with justice systems, mental and physical health problems, and decreased employment opportunities.',
+              'B. Studies show that students who frequently miss school tend to excel academically, graduate at lower rates, have fewer interactions with juvenile justice systems, and enjoy better mental and physical health.',
+              'C. Evidence suggests that students who attend school regularly face more challenges, including lower academic achievement, lower graduation rates, and higher involvement with the justice system.',
+              'D. Research indicates that missing a lot of school has no impact on a student\'s academic performance, graduation rates, or future employment opportunities.',
+              'E. According to studies, high absenteeism in students leads to improved mental and physical health, higher academic success, and better job prospects.'
+            ],
+            correctIndex: 0,
+            explanation: 'Opsi A mempertahankan seluruh makna dan rincian dampak negatif ketidakhadiran sekolah.'
+          },
+          {
+            number: 19,
+            question: 'The word "undermine" in Text 1 Paragraph 3 means',
+            options: ['A. to destroy', 'B. to enhance', 'C. to underestimate', 'D. to weaken', 'E. to alleviate'],
+            correctIndex: 3,
+            explanation: '"Undermine" berarti melemahkan atau menggerus (to weaken).'
+          },
+          {
+            number: 20,
+            question: "What is the author's attitude towards punitive measures on attendance problems?",
+            options: ['A. supportive', 'B. encouraging', 'C. opposing', 'D. neutral', 'E. angry'],
+            correctIndex: 2,
+            explanation: 'Penulis bersikap menentang/mengkritik (opposing) pendekatan menghukum karena kurang efektif jangka panjang.'
+          }
+        ]
+      },
+
+      // ==================== 5. TO MIPY #17 ====================
+      {
+        id: 'mipy17-s1',
+        tabLabel: 'MIPY #17 • Teks 1 (1–7)',
+        toLabel: 'TO MIPY #17 (@fairysenduka)',
+        rangeLabel: 'Thread Career Pivot in 30s • Soal 1–7',
+        source: 'Forum Discussion • Aug 19, 2025',
+        meta: '6 Forum Posts • ~3 min read',
+        title: 'Debating a Career Restart in Your 30s',
+        subtitle: 'Mira mempertanyakan peralihan karier di usia 32; para anggota berbagi pengalaman dan perspektif tentang perubahan karier.',
+        forumPosts: [
+          {
+            author: 'Mira Collins',
+            date: 'Posted August 19, 2025 at 8:13 PM',
+            isOP: true,
+            text: 'Turning 32 this year has made me question almost everything about my career. I\'ve been in marketing for nearly a decade. Yet deep down, I can\'t shake the feeling that I\'m just coasting. I used to think passion didn\'t matter as long as I was "successful," but lately, that logic feels hollow. UX design fascinates me, but I\'m scared to start from scratch. What if I fail? What if I\'m too late? Most of my friends are securing promotions or planning families, while I\'m stuck debating a restart. I wonder if my decision to look for another opportunity is the right thing to do.'
+          },
+          {
+            author: 'Theo Grant',
+            date: 'Posted August 19, at 2025 9:02 PM',
+            text: 'I\'ve been in the corporate world for 25 years, and I\'ve watched people reinvent themselves at all ages. The truth is, your 30s are still young-old enough to know yourself, but young enough to pivot. I\'ve seen colleagues move from <span class="clue-mark">teaching to tech</span>, or from <span class="clue-mark">HR to entrepreneurship</span>. It\'s not about age; it\'s about clarity and commitment. The real danger isn\'t change it\'s staying in a role that no longer helps you grow.'
+          },
+          {
+            author: 'Nina Alvarez',
+            date: 'Posted August 19, at 2025 9:37 PM',
+            text: 'I left finance at 31 to become a freelance writer. Everyone said I was crazy, but that leap gave me freedom I never had before. People cling to "job security," but honestly, that\'s just fear packaged as stability. Sure, freelancing comes with uncertainty, but at least I own my time and my decisions. Once you taste that kind of independence, it\'s hard to imagine going back to the nine-to-five grind. Not everyone is built for it, though it takes a certain mindset to embrace unpredictability.'
+          },
+          {
+            author: 'Louis Harper',
+            date: 'Posted August 19, at 2025 10:11 PM',
+            text: "I'm no expert, but I switched from retail to logistics at 33, and it wasn't easy. It took night classes, a few pay cuts, and a lot of patience. But once I got through the rough patch, I realized it was worth it. Sometimes, the best decisions look reckless at first. The short-term discomfort is temporary the regret of not trying lasts longer."
+          },
+          {
+            author: 'Chris Dalton',
+            date: 'Posted August 19, at 2025 10:36 PM',
+            text: 'Forget changing careers-just invest in crypto. Why waste years building another résumé when you can make your money work for you? Jobs are outdated. Passive income is the only real way to escape the system.'
+          },
+          {
+            author: 'Leah Park',
+            date: 'Posted August 19, at 2025 10:47 PM',
+            text: 'I\'ve changed careers twice before turning 35-once from <span class="clue-mark">education to design</span>, and then from <span class="clue-mark">design to product management</span>. Each time, I worried I was <span class="clue-mark">falling behind</span>, but it turns out I was simply evolving. We grow, and our careers should grow with us. Stability is comfortable, but curiosity keeps life interesting. Maybe the real success is having the courage to keep choosing change.'
+          }
+        ],
+        questions: [
+          {
+            number: 1,
+            question: 'According to Theo Grant and Leah Park, what types of jobs have they seen people change fields into?',
+            options: [
+              'A. Education, design, and logistics',
+              'B. Tech, entrepreneurship, and retail',
+              'C. Design, tech, and entrepreneurship',
+              'D. Product management and logistics',
+              'E. Education, human resources, and tech'
+            ],
+            correctIndex: 2,
+            explanation: 'Bidang tujuan perubahan karier yang muncul pada kombinasi tersebut adalah design, tech, dan entrepreneurship.'
+          },
+          {
+            number: 2,
+            question: 'Which of the following reflects Nina Alvarez\'s opinion about switching career to freelancer?',
+            options: [
+              'A. She regrets her decision to become a freelancer for it has lots of uncertainty.',
+              'B. Instead of staying in a caged stability, she prefers having her own freedom in working.',
+              'C. People are unable to have a work-life balance from working nine-to-five.',
+              'D. Switching careers, especially to become a freelancer, is not advised for people in their 30s.',
+              'E. Working as a freelancer gives her more stress than working in a fixed hours.'
+            ],
+            correctIndex: 1,
+            explanation: 'Nina mengutamakan kebebasan mengatur waktu dan keputusan sendiri ketimbang bertahan pada stabilitas yang menurutnya sering kali didorong rasa takut.'
+          },
+          {
+            number: 3,
+            question: "What is Louis Harper's tone in delivering his comment?",
+            options: ['A. cheerful', 'B. reflective', 'C. sarcastic', 'D. unenthusiastic', 'E. pessimistic'],
+            correctIndex: 1,
+            explanation: 'Louis menyampaikan refleksi atas proses sulit saat pindah karier dan pelajaran jangka panjangnya (reflective).'
+          },
+          {
+            number: 4,
+            question: "What is Theo Grant's intention in mentioning commitment in his post?",
+            options: [
+              'A. To tell that someone in their 30s should have the wisdom needed to stay committed in something',
+              'B. To persuade that it is okay to switch career as long as it relates to their passion',
+              'C. To inform that people should not be easily shaken and should stay loyal to their current job',
+              'D. To emphasize that while one needs to switch careers to grow, they should not be doing so half-heartedly',
+              'E. To mention how easy it is for younger people to switch careers when they feel it is not making them grow'
+            ],
+            correctIndex: 3,
+            explanation: 'Theo menekankan bahwa perubahan karier untuk bertumbuh perlu dijalani dengan komitmen dan kejelasan, tidak setengah hati.'
+          },
+          {
+            number: 5,
+            question: 'The phrase falling behind used by Leah Park in her comment is closest in meaning to',
+            options: [
+              'A. struggling to keep up',
+              'B. taking a different path',
+              'C. changing directions',
+              'D. catching up',
+              'E. staying ahead'
+            ],
+            correctIndex: 0,
+            explanation: '"Falling behind" berarti tertinggal atau kesulitan menyusul (struggling to keep up).'
+          },
+          {
+            number: 6,
+            question: "How do Theo Grant and Louis Harper's comments relate to each other?",
+            options: [
+              'A. Louis Harper emphasizes how switching career gives him independence, while Theo Grant mentions the importance of growth in career.',
+              'B. Theo Grant\'s perspective and his experience in switching careers in his 30s supported Louis Harper\'s comment.',
+              'C. Both commentators present their opinion about switching careers in the 30s that should be reconsidered.',
+              'D. Theo Grant mentions the job industries that people frequently switch to and Louis Harper explains the descriptions of those jobs.',
+              'E. Louis Harper shows the challenges of switching careers in the 30s that requires the commitment Theo Grant mentioned.'
+            ],
+            correctIndex: 4,
+            explanation: 'Louis memaparkan tantangan pindah karier di usia 30-an yang menuntut komitmen seperti yang ditekankan Theo.'
+          },
+          {
+            number: 7,
+            question: 'What is the main topic being discussed in the opinion thread?',
+            options: [
+              'A. Asking how to cope with stress when they started in a new career',
+              'B. Discussing passive income methods to escape from the common jobs',
+              'C. Asking how to be committed when they want to switch career',
+              'D. Discussing whether switching career in the 30s is a feasible thing to do',
+              'E. Recommending ideal job fields for people switch their career into'
+            ],
+            correctIndex: 3,
+            explanation: 'Diskusi berpusat pada kelayakan dan pengalaman beralih karier di usia 30-an.'
+          }
+        ]
+      },
+      {
+        id: 'mipy17-s2',
+        tabLabel: 'MIPY #17 • Teks 1–2 (8–13)',
+        toLabel: 'TO MIPY #17 (@fairysenduka)',
+        rangeLabel: 'Supercentenarians & Longevity Gene • Soal 8–13',
+        source: 'ScienceDaily',
+        meta: '2 Texts • ~4 min read',
+        title: 'Longevity Traits in Supercentenarians and Progeria Research',
+        subtitle: 'Ciri biologis individu berumur sangat panjang serta pengujian gen umur panjang pada model Progeria.',
+        passages: [
+          {
+            label: 'Text 1',
+            paragraphs: [
+              'Why do a small number of people live beyond 110 years while most never reach 100? Scientists have pursued this question for decades, but clear answers remain rare. According to Dr. Zatz and her co-authors, part of the problem lies in the narrow focus of existing research. Many large genetic databases are dominated by relatively similar populations, causing major gaps when it comes to mixed groups.',
+              'The research team has built a rare and valuable <span class="clue-mark">cohort</span>. Their ongoing long-term study includes more than 160 centenarians (people aged 100+), among them 20 validated supercentenarians (people aged 110+), drawn from diverse regions of Brazil with wide-ranging social, cultural, and environmental backgrounds. What makes this group especially informative is not just their age. When researchers first contacted them, several Brazilian supercentenarians were still mentally sharp and able to manage basic daily tasks on their own. <span class="clue-mark">Many spent most of their lives in poor areas with little access to modern healthcare.</span> This allows scientists to study biological strength that developed largely without medical treatment.',
+              'Recent research on the biological traits that make supercentenarians different from the general population discover that their immune cells maintain protein recycling systems that function at levels similar to much younger people. Cellular cleanup processes remain active and efficient, helping prevent the collection of damaged proteins.',
+              'A recent study of a 116-year-old American-Spanish supercentenarian identified rare variants in immune-related genes along with variants tied to protein maintenance and genetic material stability. The authors argue that immune aging in supercentenarians should be seen not as overall decline, but as a form of adaptation that keeps function. <span class="clue-mark">Interestingly, different from the American-Spanish supercentenarian who followed a Mediterranean diet, the Brazilian refer to no food restriction.</span>'
+            ],
+            footnote: '(Adapted from https://www.sciencedaily.com)'
+          },
+          {
+            label: 'Text 2',
+            paragraphs: [
+              'Scientists have found a breakthrough against a rare genetic condition that makes children age faster than normal and involves "longevity genes" found in supercentenarians. Researchers at the University of Bristol and IRCCS MultiMedica found that these genes, which help keep the heart and blood vessels healthy as people age, could reverse some damage.',
+              'This study is the first to show that a gene from supercentenarians can slow heart aging in a model of Progeria. Known as Hutchinson-Gilford Progeria Syndrome (HGPS), this rare and fatal disorder makes children show signs of fast aging. Progerin harms cells by making their nucleus, the control center that runs cell activity, unstable.',
+              'To find new treatments, scientists tested whether genes from supercentenarians could protect against the cell damage caused by Progeria. As a result, using genetically modified mice that develop Progeria and giving them one injection of the LAV-BPIFB4 longevity gene, the mice showed better heart function, especially in how the heart relaxes and fills with blood (diastolic function). It also cut heart tissue damage, called fibrosis, and reduced the number of aged cells in the heart. In addition, it also helped form new small blood vessels, which may improve heart health and strength.',
+              'The team then tested the gene on human cells from Progeria patients. These tests showed that adding the longevity gene reduced cell aging and fibrosis without changing progerin levels. <span class="clue-mark">Overall, this suggests the gene helps cells cope with the toxic effects of progerin rather than removing it.</span> The approach strengthens the body\'s natural defenses instead of attacking the defective protein itself.'
+            ],
+            footnote: '(Adapted from https://www.sciencedaily.com)'
+          }
+        ],
+        questions: [
+          {
+            number: 8,
+            question: 'Which of the following best restates the sentence, "Interestingly, different from the American-Spanish supercentenarian who followed a Mediterranean diet, the Brazilian refer to no food restriction," in Text 1?',
+            options: [
+              'A. The Brazilian supercentenarians had no dietary restrictions, which is surprisingly contrasting from the American-Spanish who followed a Mediterranean diet.',
+              'B. A Mediterranean diet is obligatory for American-Spanish supercentenarians, whereas the Brazilians are able to eat a wider variety of foods.',
+              'C. Both American-Spanish and Brazilian supercentenarians have the same dietary pattern, which is a Mediterranean diet.',
+              'D. Surprisingly, supercentenarians\' from Spain and Brazil followed different diet restrictions.',
+              'E. Interestingly, unlike the Brazilian, the American-Spanish supercentenarians avoided a Mediterranean diet to improve their health.'
+            ],
+            correctIndex: 0,
+            explanation: 'Opsi A menangkap kontras antara kelompok Brasil tanpa pantangan makanan khusus dan individu Amerika-Spanyol yang menjalani diet Mediterania.'
+          },
+          {
+            number: 9,
+            question: 'According to Text 2, which of the following statements is FALSE?',
+            options: [
+              'A. Hutchinson-Gilford Progeria Syndrome is a harmful disease that destabilizes children\'s nucleus to make them age faster.',
+              'B. The involvement of "longevity genes" in curing Progeria, a rare genetic condition, is the latest discovery from the medical world.',
+              'C. The "longevity genes" LAV-BPIFB4 is effective only in mice, and human Progeria patients show no response after treatment.',
+              'D. Injecting "the longevity genes" can improve heart health and strength since it can form new small blood vessels.',
+              'E. This research is a collaboration between University of Bristol and IRCCS MultiMedica.'
+            ],
+            correctIndex: 2,
+            explanation: 'Pengujian pada sel manusia penderita Progeria juga menunjukkan penurunan penuaan sel dan fibrosis.'
+          },
+          {
+            number: 10,
+            question: "The author mentioned the majority of Brazilian supercentenarians' who live in poor areas in Text 1 with the aim of",
+            options: [
+              'A. explaining how housing areas affect life expectancy',
+              'B. underlining their longevity despite limited access to healthcare',
+              'C. showing their daily routines that makes them live longer',
+              'D. introducing the approach that will be used in the research',
+              'E. mentioning the contrast between them and the younger generations'
+            ],
+            correctIndex: 1,
+            explanation: 'Hal tersebut menegaskan umur panjang mereka meskipun akses layanan kesehatan modern terbatas.'
+          },
+          {
+            number: 11,
+            question: 'What is the relationship between Text 1 and Text 2?',
+            options: [
+              'A. Text 1 explains about the "longevity genes" mentioned in Text 2 and its effect in curing people with Hutchinson-Gilford Progeria Syndrome (HGPS).',
+              'B. Text 1 highlights the lifestyle of Brazilian and American-Spanish supercentenarians, while Text 2 explains about the rare genetic disease called Progeria that can make children age faster.',
+              'C. Both texts talk about longevity in different aspects, Text 1 talks about the supercentenarians and Text 2 talks about the "longevity genes" itself.',
+              'D. Text 2 describes how children are able to develop Progeria disease and Text 1 mentions the supercentenarian genes that can help reduce cell aging.',
+              'E. Text 1 mentions the biological traits of supercentenarians that can maintain their health, while Text 2 studies their genes to treat children with Progeria disease.'
+            ],
+            correctIndex: 4,
+            explanation: 'Text 1 membahas ciri biologis supercentenarians, sedangkan Text 2 meneliti gen umur panjang mereka untuk mengatasi kerusakan sel pada Progeria.'
+          },
+          {
+            number: 12,
+            question: 'The word cohort in Text 1 is closest in meaning to',
+            options: ['A. army', 'B. group', 'C. sample', 'D. test', 'E. value'],
+            correctIndex: 1,
+            explanation: '"Cohort" berarti kelompok subjek penelitian (group).'
+          },
+          {
+            number: 13,
+            question: 'Which sentence in Text 2 brings the experimental results together and moves the discussion from describing the findings to explaining how the longevity gene works?',
+            options: [
+              'A. In addition, it also helped form new small blood vessels, which may improve heart health and strength.',
+              'B. The approach strengthens the body\'s natural defenses instead of attacking the defective protein itself.',
+              'C. This study is the first to show that a gene from supercentenarians can slow heart aging in a model of Progeria.',
+              'D. Overall, this suggests the gene helps cells cope with the toxic effects of progerin rather than removing it.',
+              'E. To find new treatments, scientists tested whether genes from supercentenarians could protect against the cell damage caused by Progeria.'
+            ],
+            correctIndex: 3,
+            explanation: 'Kalimat tersebut merangkum temuan uji dan menjelaskan cara kerja gen dalam membantu sel menghadapi efek toksik progerin.'
+          }
+        ]
+      },
+      {
+        id: 'mipy17-s3',
+        tabLabel: 'MIPY #17 • Teks 3–4 (14–20)',
+        toLabel: 'TO MIPY #17 (@fairysenduka)',
+        rangeLabel: 'Bamboo Tissue & China Emissions • Soal 14–20',
+        source: 'ScienceDaily & ABC News',
+        meta: '2 Texts • ~3.5 min read',
+        title: 'Grid Energy in Tissue Manufacturing and China\'s Carbon Trajectory',
+        subtitle: 'Jejak emisi produksi tisu bambu di Tiongkok akibat energi batu bara serta pertumbuhan energi terbarukan di Tiongkok.',
+        passages: [
+          {
+            label: 'Text 3',
+            paragraphs: [
+              'Researchers at North Carolina State University analyzed the environmental footprint of bamboo tissue manufactured in China alongside traditional wood-based tissue produced in the U.S. and Canada. Their findings revealed that the bamboo material itself did not generate higher greenhouse gas emissions than wood. <span class="clue-mark">However, the heavy dependence on coal within China\'s power grid substantially increased overall emissions during production compared with the cleaner energy sources used in North America.</span>',
+              '"As far as emissions go, the technology used to create hygiene tissue paper is far more important than the type of fiber it\'s made from," explained Naycari Forfora, the study\'s lead author and a Ph.D. candidate at NC State\'s College of Natural Resources. "Because the Chinese power grid is so reliant on coal for power, emissions throughout the entire tissue supply chain are higher than what we saw with the wood-based option."',
+              'Co-author Ronalds Gonzalez, an associate professor at NC State, noted that bamboo tissue production is not inherently more sustainable than tissue made from other wood sources. According to the study, manufacturing one ton of bamboo tissue in China produces about 2,400 kilograms of carbon dioxide equivalent, compared to 1,824 kgCO2eq/ton for wood-based tissue made in the United States. <span class="clue-mark">Bamboo tissue from China also performed worse in several environmental impact categories, including smog formation, respiratory effects, and ecotoxicity.</span>'
+            ],
+            footnote: '(Adapted from https://www.sciencedaily.com)'
+          },
+          {
+            label: 'Text 4',
+            paragraphs: [
+              'Climate experts say China\'s carbon emissions may have peaked, which could affect global climate targets, the fight against global warming and the Australian coal industry. China is currently the world\'s biggest emitter, accounting for some 30 per cent of global carbon emissions, but a report by the Center for Research on Energy and Clean Air (CREA) found that in the year to May 2025, China\'s CO2 emissions dropped 1.6 per cent. China policy expert at CREA Belinda Schäpe said the trend had also continued in the months since. "<span class="clue-mark">It</span>\'s due to a really rapid increase in renewables build-out in China that has translated into an increase in power generation coming from clean sources and <span class="clue-mark">driving down</span> the coal share in the power mix, and with that, bringing down emissions."',
+              'She said China led the world in green energy uptake. "In May [2025] alone, China built out 90 gigawatts of solar capacity, which is really huge. It translates to roughly 100 solar panels per second. We are now at a point where solar and wind capacity is actually bigger than all thermal power capacity. So not only coal, but also including gas, oil and other fossil fuel sectors." Li Shuo, director of the China climate hub at the Asia Society Policy Institute, thought that despite previous <span class="clue-mark">fluctuations</span>, the country would continue to reduce its carbon output. "It certainly suggests that after three decades of very rapid economic growth, and also growth in China\'s emissions, the emission peak point for China has come very close, if it has not happened already," Mr Li said.'
+            ],
+            footnote: '(Adapted from https://www.abc.net.au)'
+          }
+        ],
+        questions: [
+          {
+            number: 14,
+            question: 'Why does the writer of Text 3 choose to highlight a study about the environmental footprint of bamboo tissue manufactured in China?',
+            options: [
+              'A. To emphasize the comparison between energy sources used by China and the United States',
+              'B. To inform readers that bamboo tissue production is indeed more eco-friendly than wood-based tissue',
+              'C. To present detailed explanation about how the United States produce their wood-based tissue',
+              'D. To evaluate how tissue are produced all around the world and its impacts to the environment',
+              'E. To propose using coal as an alternative energy source in making tissue paper'
+            ],
+            correctIndex: 0,
+            explanation: 'Studi tersebut menyoroti perbedaan sumber energi (ketergantungan batu bara di Tiongkok vs energi lebih bersih di Amerika Serikat) yang memengaruhi emisi produksi.'
+          },
+          {
+            number: 15,
+            question: 'According to Text 3, what environmental impact categories did bamboo tissue from China perform worse in?',
+            options: [
+              'A. Air pollution, water waste, and ecotoxicity',
+              'B. Land pollution, air pollution, and water waste',
+              'C. Smog formation, ozone depletion, and carbon emissions',
+              'D. Water waste, acidification, and respiratory effects',
+              'E. Smog formation, respiratory effects, and ecotoxicity'
+            ],
+            correctIndex: 4,
+            explanation: 'Kategori dampak yang lebih buruk pada tisu bambu Tiongkok adalah smog formation, respiratory effects, dan ecotoxicity.'
+          },
+          {
+            number: 16,
+            question: 'The word it in Text 4 Paragraph 2 refers to',
+            options: [
+              'A. 90 gigawatts of solar capacity',
+              'B. 100 solar panels per second',
+              'C. thermal power capacity',
+              'D. carbon emissions',
+              'E. renewables build-out'
+            ],
+            correctIndex: 0,
+            explanation: '"It" merujuk pada penambahan kapasitas surya sebesar 90 gigawatt pada Mei 2025.'
+          },
+          {
+            number: 17,
+            question: 'What is the relationship between Text 3 and Text 4?',
+            options: [
+              'A. Text 3 focuses on the process of making bamboo-based tissue in China, while Text 4 talks about China\'s journey in constructing their strategy to reduce carbon output.',
+              'B. Text 3 compares China and the United States\' way of producing tissue, while Text 4 compares the impact of China and Australia\'s coal industry to the environment.',
+              'C. Both texts talk about China and its issues in global warming, but Text 3 focuses more on China\'s cleaner energy sources for producing tissue.',
+              'D. Text 4 further explains China\'s history as the world\'s biggest emitter which is mentioned in the opening of Text 3.',
+              'E. Text 3 emphasizes China\'s bamboo-based tissue that is not as eco-friendly as it seems, while Text 4 focuses more on China\'s effort in reducing its carbon output.'
+            ],
+            correctIndex: 4,
+            explanation: 'Text 3 menyoroti jejak emisi tisu bambu Tiongkok akibat batu bara, sedangkan Text 4 membahas upaya Tiongkok menekan emisi karbon melalui energi terbarukan.'
+          },
+          {
+            number: 18,
+            question: 'The phrase driving down in Text 4 Paragraph 1 means',
+            options: [
+              'A. to physically travel downwards in a vehicle',
+              'B. to be at a lower level of intensity, volume, or activity',
+              'C. a period of unwelcome experiences or negative mood',
+              'D. to force a price or value to decrease rapidly',
+              'E. to urge animals or people to move in a specified direction'
+            ],
+            correctIndex: 3,
+            explanation: '"Driving down" dalam konteks pangsa energi berarti menekan atau menurunkan nilainya secara signifikan.'
+          },
+          {
+            number: 19,
+            question: 'According to Text 4, which of the following will most likely happen in the future?',
+            options: [
+              'A. China will collaborate with several countries to give their insights on solar and wind energy usage.',
+              'B. China will not use coal and fossil fuels for the production of its main sectors.',
+              'C. Australia will try to minimize their coal usage based on their research on China\'s growth.',
+              'D. China\'s carbon output will increase because they construct more renewable build-out.',
+              'E. Global warming will be decreased significantly because China has reduced its carbon output.'
+            ],
+            correctIndex: 2,
+            explanation: 'Text 4 menyinggung dampak pergeseran emisi di Tiongkok terhadap industri batu bara Australia sehingga berpotensi memengaruhi penyesuaian penggunaan batu bara.'
+          },
+          {
+            number: 20,
+            question: 'The word fluctuations used in the second paragraph of Text 4 can be best replaced by',
+            options: ['A. stable changes', 'B. steady trends', 'C. irregular movements', 'D. rapid increases', 'E. drastic differences'],
+            correctIndex: 2,
+            explanation: '"Fluctuations" berarti naik-turun atau pergerakan yang tidak beraturan (irregular movements).'
+          }
+        ]
+      }
+    ];
+
+    const CUSTOM_STORAGE_KEY = 'to_mipy_custom_packages_v1';
+
+    function loadCustomPackages() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    let packages = [...BUILTIN_PACKAGES, ...loadCustomPackages()];
+
+    // Application state (deferred grading: results only shown after submitting)
+    const state = {
+      currentPkgIndex: 0,
+      answers: {}, // { [pkgId]: { [qIndex]: optionIndex } }
+      submitted: {}, // { [pkgId]: boolean }
+      pendingForceSubmit: false,
+      fontSize: 16,
+      fontFamily: 'serif',
+      cluesEnabled: false,
+      readerFocus: false
+    };
+
+    // DOM elements
+    const packageTabsBar = document.getElementById('packageTabsBar');
+    const pkgBadge = document.getElementById('pkgBadge');
+    const pkgRangeBadge = document.getElementById('pkgRangeBadge');
+    const paperSource = document.getElementById('paperSource');
+    const paperMeta = document.getElementById('paperMeta');
+    const paperTitle = document.getElementById('paperTitle');
+    const paperSubtitle = document.getElementById('paperSubtitle');
+    const paperContent = document.getElementById('paperContent');
+    const paperSheet = document.getElementById('paperSheet');
+    const quizSubInfo = document.getElementById('quizSubInfo');
+    const gradingStatusValue = document.getElementById('gradingStatusValue');
+    const pkgAnsweredCount = document.getElementById('pkgAnsweredCount');
+    const questionNumberNav = document.getElementById('questionNumberNav');
+    const finalSummaryCard = document.getElementById('finalSummaryCard');
+    const incompleteAlertBox = document.getElementById('incompleteAlertBox');
+    const incompleteAlertMsg = document.getElementById('incompleteAlertMsg');
+    const questionCardsList = document.getElementById('questionCardsList');
+    const globalProgressBar = document.getElementById('globalProgressBar');
+    const globalProgressText = document.getElementById('globalProgressText');
+    const mainGrid = document.getElementById('mainGrid');
+    const readerSection = document.getElementById('readerSection');
+    const quizSection = document.getElementById('quizSection');
+    const focusBtnIcon = document.getElementById('focusBtnIcon');
+    const focusBtnLabel = document.getElementById('focusBtnLabel');
+
+    // Modal elements
+    const importModal = document.getElementById('importModal');
+    const importJsonTextarea = document.getElementById('importJsonTextarea');
+    const importFeedbackMsg = document.getElementById('importFeedbackMsg');
+
+    function getCurrentPackage() {
+      return packages[state.currentPkgIndex] || packages[0];
+    }
+
+    function getPackageAnswers(pkgId) {
+      if (!state.answers[pkgId]) state.answers[pkgId] = {};
+      return state.answers[pkgId];
+    }
+
+    function renderPackagePlainTextHTML(pkg) {
+      if (Array.isArray(pkg.forumPosts) && pkg.forumPosts.length > 0) {
+        return pkg.forumPosts
+          .map((post) => {
+            const paragraphs = String(post.text || '')
+              .split('\n')
+              .filter(Boolean)
+              .map((line) => `<p class="mt-1.5">${line}</p>`)
+              .join('');
+            return `
+              <div class="border-b border-stone-200/80 last:border-b-0 pb-3 last:pb-0">
+                <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+                  <span class="font-bold text-stone-900">${post.author}${post.isOP ? ' <span class="text-amber-800 font-semibold">(OP)</span>' : ''}</span>
+                  <span class="text-stone-400">${post.date || ''}</span>
+                </div>
+                <div class="text-stone-700 leading-relaxed">${paragraphs}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      if (Array.isArray(pkg.passages) && pkg.passages.length > 0) {
+        return pkg.passages
+          .map((p) => {
+            const paras = (p.paragraphs || [])
+              .map((para) => `<p class="mt-2 first:mt-0">${para}</p>`)
+              .join('');
+            const foot = p.footnote
+              ? `<p class="text-[11px] italic text-stone-400 mt-1.5">${p.footnote}</p>`
+              : '';
+            return `
+              <div class="border-b border-stone-200/80 last:border-b-0 pb-3 last:pb-0">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">${p.label || 'Text'}</div>
+                <div class="text-stone-700 leading-relaxed">${paras}</div>
+                ${foot}
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      return '<p class="text-stone-500">Teks bacaan tersedia pada panel kiri.</p>';
+    }
+
+    function renderTabs() {
+      packageTabsBar.innerHTML = '';
+      packages.forEach((pkg, idx) => {
+        const active = idx === state.currentPkgIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = pkg.tabLabel;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-900 text-amber-200 whitespace-nowrap shrink-0 cursor-pointer shadow-2xs'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-stone-600 border border-stone-200 hover:bg-stone-100 whitespace-nowrap shrink-0 cursor-pointer';
+        btn.addEventListener('click', () => {
+          state.currentPkgIndex = idx;
+          state.pendingForceSubmit = false;
+          renderAll();
+        });
+        packageTabsBar.appendChild(btn);
+      });
+    }
+
+    function renderReader() {
+      const pkg = getCurrentPackage();
+      pkgBadge.textContent = pkg.toLabel;
+      pkgRangeBadge.textContent = pkg.rangeLabel;
+      paperSource.textContent = pkg.source || 'TO MIPY LBE';
+      paperMeta.textContent = pkg.meta || '';
+      paperTitle.textContent = pkg.title;
+      paperSubtitle.textContent = pkg.subtitle || '';
+
+      paperContent.style.fontSize = `${state.fontSize}px`;
+      paperContent.className = `${state.fontFamily === 'serif' ? 'font-serif' : 'font-sans'} text-stone-800 leading-relaxed space-y-5`;
+      paperSheet.classList.toggle('clues-on', state.cluesEnabled);
+      document.getElementById('fontPxLabel').textContent = `${state.fontSize}px`;
+
+      const serifBtn = document.getElementById('serifBtn');
+      const sansBtn = document.getElementById('sansBtn');
+      if (state.fontFamily === 'serif') {
+        serifBtn.className = 'px-2.5 py-1 rounded-md font-serif font-semibold bg-white text-stone-900 shadow-2xs cursor-pointer';
+        sansBtn.className = 'px-2.5 py-1 rounded-md font-sans font-medium text-stone-600 hover:text-stone-900 cursor-pointer';
+      } else {
+        sansBtn.className = 'px-2.5 py-1 rounded-md font-sans font-semibold bg-white text-stone-900 shadow-2xs cursor-pointer';
+        serifBtn.className = 'px-2.5 py-1 rounded-md font-serif font-medium text-stone-600 hover:text-stone-900 cursor-pointer';
+      }
+
+      const clueBtn = document.getElementById('clueToggleBtn');
+      if (state.cluesEnabled) {
+        clueBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-400 bg-amber-100 text-amber-950 transition cursor-pointer';
+      } else {
+        clueBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-amber-50 hover:border-amber-300 transition cursor-pointer';
+      }
+
+      let html = '';
+      if (Array.isArray(pkg.forumPosts) && pkg.forumPosts.length > 0) {
+        html += `<div class="space-y-4">`;
+        pkg.forumPosts.forEach((post) => {
+          const paras = String(post.text || '')
+            .split('\n')
+            .filter(Boolean)
+            .map((line) => `<p class="mt-2 first:mt-0">${line}</p>`)
+            .join('');
+          html += `
+            <div class="rounded-xl border ${post.isOP ? 'border-amber-300 bg-amber-50/40' : 'border-stone-200/80 bg-white'} p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-stone-100">
+                <div class="flex items-center gap-2">
+                  <span class="font-sans font-bold text-sm text-stone-900">${post.author}</span>
+                  ${post.isOP ? '<span class="font-sans text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-950">Penanya (OP)</span>' : ''}
+                </div>
+                <span class="font-sans text-[11px] text-stone-400">${post.date || ''}</span>
+              </div>
+              <div class="text-stone-800">${paras}</div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      } else if (Array.isArray(pkg.passages) && pkg.passages.length > 0) {
+        pkg.passages.forEach((p) => {
+          const paras = (p.paragraphs || [])
+            .map((para) => `<p class="mt-3 first:mt-0">${para}</p>`)
+            .join('');
+          html += `
+            <div class="rounded-xl border border-stone-200/80 bg-white p-5 space-y-2">
+              <div class="font-sans text-xs font-bold uppercase tracking-wider text-amber-900 pb-1 border-b border-stone-100">
+                ${p.label || 'Passage'}
+              </div>
+              <div class="text-stone-800">${paras}</div>
+              ${p.footnote ? `<p class="font-sans text-[11px] italic text-stone-400 pt-1">${p.footnote}</p>` : ''}
+            </div>
+          `;
+        });
+      }
+
+      paperContent.innerHTML = html;
+    }
+
+    function updateGlobalProgress() {
+      let totalQuestions = 0;
+      let totalAnswered = 0;
+      packages.forEach((pkg) => {
+        const ans = getPackageAnswers(pkg.id);
+        totalQuestions += pkg.questions.length;
+        totalAnswered += Object.keys(ans).length;
+      });
+      const pct = totalQuestions > 0 ? Math.round((totalAnswered / totalQuestions) * 100) : 0;
+      globalProgressBar.style.width = `${pct}%`;
+      globalProgressText.textContent = `${totalAnswered}/${totalQuestions}`;
+    }
+
+    function renderQuiz() {
+      const pkg = getCurrentPackage();
+      const pkgAns = getPackageAnswers(pkg.id);
+      const isSubmitted = Boolean(state.submitted[pkg.id]);
+      const totalQ = pkg.questions.length;
+      const answeredCount = Object.keys(pkgAns).length;
+
+      quizSubInfo.textContent = `${pkg.toLabel} • ${pkg.rangeLabel}`;
+      pkgAnsweredCount.textContent = `${answeredCount}/${totalQ} terjawab`;
+      gradingStatusValue.textContent = isSubmitted ? 'Sudah Dikumpulkan' : 'Belum Dikumpulkan';
+      gradingStatusValue.className = isSubmitted
+        ? 'text-xs font-bold text-emerald-700'
+        : 'text-xs font-bold text-stone-700';
+
+      // Number navigation pills
+      questionNumberNav.innerHTML = '';
+      pkg.questions.forEach((q, qIdx) => {
+        const hasAns = pkgAns[qIdx] !== undefined;
+        const isCorrect = isSubmitted && pkgAns[qIdx] === q.correctIndex;
+        const isWrong = isSubmitted && hasAns && pkgAns[qIdx] !== q.correctIndex;
+
+        let pillClass = 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200';
+        if (isSubmitted) {
+          if (isCorrect) {
+            pillClass = 'bg-emerald-100 text-emerald-900 border-emerald-300 font-bold';
+          } else if (isWrong) {
+            pillClass = 'bg-rose-100 text-rose-900 border-rose-300 font-bold';
+          } else {
+            pillClass = 'bg-stone-100 text-stone-400 border-stone-200';
+          }
+        } else if (hasAns) {
+          // Neutral selected state before submission
+          pillClass = 'bg-stone-900 text-amber-200 border-stone-900 font-semibold';
+        }
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.textContent = q.number;
+        pill.className = `w-8 h-8 rounded-lg text-xs border transition cursor-pointer ${pillClass}`;
+        pill.addEventListener('click', () => {
+          const target = document.getElementById(`q-card-${pkg.id}-${qIdx}`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        questionNumberNav.appendChild(pill);
+      });
+
+      // Final score summary (strictly after clicking Kumpulkan & Lihat Hasil Akhir)
+      if (isSubmitted) {
+        let correctCount = 0;
+        pkg.questions.forEach((q, qIdx) => {
+          if (pkgAns[qIdx] === q.correctIndex) correctCount += 1;
+        });
+        const scorePct = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
+        finalSummaryCard.classList.remove('hidden');
+        finalSummaryCard.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-950">Hasil Akhir Paket</span>
+            <span class="text-lg font-bold text-stone-900">${scorePct} / 100</span>
+          </div>
+          <p class="text-xs text-stone-700">
+            Benar <strong>${correctCount}</strong> dari <strong>${totalQ}</strong> soal pada <strong>${pkg.tabLabel}</strong>. Pembahasan tiap nomor ditampilkan di bawah.
+          </p>
+        `;
+      } else {
+        finalSummaryCard.classList.add('hidden');
+        finalSummaryCard.innerHTML = '';
+      }
+
+      // Incomplete prompt
+      if (state.pendingForceSubmit && !isSubmitted) {
+        const missing = totalQ - answeredCount;
+        incompleteAlertBox.classList.remove('hidden');
+        incompleteAlertMsg.textContent = `Masih ada ${missing} soal yang belum dijawab pada paket ini. Kamu tetap bisa mengumpulkan sekarang atau melengkapi jawabannya.`;
+      } else {
+        incompleteAlertBox.classList.add('hidden');
+      }
+
+      const plainTextHtml = renderReaderPlainTextHTML(pkg);
+
+      // Render question cards
+      questionCardsList.innerHTML = '';
+      pkg.questions.forEach((q, qIdx) => {
+        const selectedOpt = pkgAns[qIdx];
+        const card = document.createElement('div');
+        card.id = `q-card-${pkg.id}-${qIdx}`;
+        card.className = 'rounded-xl border border-stone-200/90 bg-stone-50/50 p-4 space-y-3';
+
+        let statusBadge = '';
+        if (isSubmitted) {
+          if (selectedOpt === q.correctIndex) {
+            statusBadge = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Benar</span>';
+          } else if (selectedOpt !== undefined) {
+            statusBadge = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Kurang Tepat</span>';
+          } else {
+            statusBadge = '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">Tidak Dijawab</span>';
+          }
+        }
+
+        const optionsHtml = q.options
+          .map((optText, optIdx) => {
+            const isSelected = selectedOpt === optIdx;
+            let optStyle = 'bg-white border-stone-200 text-stone-700 hover:border-stone-400';
+
+            if (!isSubmitted) {
+              // Neutral highlight when selected before grading
+              if (isSelected) {
+                optStyle = 'bg-stone-900 border-stone-900 text-amber-100 font-medium shadow-2xs';
+              }
+            } else {
+              // Reveal correctness only after submitting
+              if (optIdx === q.correctIndex) {
+                optStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+              } else if (isSelected && optIdx !== q.correctIndex) {
+                optStyle = 'bg-rose-50 border-rose-400 text-rose-950';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                data-qidx="${qIdx}"
+                data-optidx="${optIdx}"
+                class="option-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm leading-snug transition cursor-pointer ${optStyle}"
+              >
+                ${optText}
+              </button>
+            `;
+          })
+          .join('');
+
+        const explanationHtml = isSubmitted
+          ? `
+            <div class="mt-3 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-700 leading-relaxed space-y-1">
+              <div class="font-bold text-stone-900">
+                Kunci Jawaban: ${q.options[q.correctIndex] || ''}
+              </div>
+              <p>${q.explanation || 'Pembahasan belum tersedia.'}</p>
+            </div>
+          `
+          : '';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Soal ${q.number}</span>
+            ${statusBadge}
+          </div>
+
+          <details class="rounded-lg border border-stone-200/80 bg-white/90 px-3 py-2 text-xs">
+            <summary class="font-semibold text-stone-700 cursor-pointer select-none">
+              Lihat Teks Bacaan / Thread di Samping Soal
+            </summary>
+            <div class="mt-2 pt-2 border-t border-stone-100 max-h-48 overflow-y-auto ${state.cluesEnabled ? 'clues-on' : ''}">
+              ${plainTextHtml}
+            </div>
+          </details>
+
+          <p class="text-xs sm:text-sm font-semibold text-stone-900 leading-snug">
+            ${q.question}
+          </p>
+
+          <div class="space-y-2">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+        `;
+
+        card.querySelectorAll('.option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.submitted[pkg.id]) return;
+            const qIndex = Number(btn.getAttribute('data-qidx'));
+            const optIndex = Number(btn.getAttribute('data-optidx'));
+            pkgAns[qIndex] = optIndex;
+            state.pendingForceSubmit = false;
+            renderQuiz();
+            updateGlobalProgress();
+          });
+        });
+
+        questionCardsList.appendChild(card);
+      });
+    }
+
+    function applyFocusLayout() {
+      if (state.readerFocus) {
+        mainGrid.className = 'grid grid-cols-1 gap-6 items-start';
+        readerSection.className = 'w-full space-y-4';
+        quizSection.className = 'w-full space-y-4';
+        quizSection.classList.remove('lg:sticky', 'lg:top-28');
+        focusBtnIcon.textContent = '🧩';
+        focusBtnLabel.textContent = 'Tampilan Terpisah';
+      } else {
+        mainGrid.className = 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-start';
+        readerSection.className = 'lg:col-span-7 space-y-4';
+        quizSection.className = 'lg:col-span-5 lg:sticky lg:top-28 space-y-4';
+        focusBtnIcon.textContent = '📖';
+        focusBtnLabel.textContent = 'Fokus Baca';
+      }
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderReader();
+      renderQuiz();
+      updateGlobalProgress();
+      applyFocusLayout();
+    }
+
+    function submitCurrentPackage(force = false) {
+      const pkg = getCurrentPackage();
+      const pkgAns = getPackageAnswers(pkg.id);
+      const answeredCount = Object.keys(pkgAns).length;
+
+      if (!force && answeredCount < pkg.questions.length) {
+        state.pendingForceSubmit = true;
+        renderQuiz();
+        return;
+      }
+
+      state.submitted[pkg.id] = true;
+      state.pendingForceSubmit = false;
+      renderQuiz();
+    }
+
+    function resetCurrentPackage() {
+      const pkg = getCurrentPackage();
+      state.answers[pkg.id] = {};
+      state.submitted[pkg.id] = false;
+      state.pendingForceSubmit = false;
+      renderQuiz();
+      updateGlobalProgress();
+    }
+
+    // Event listeners for reader & quiz controls
+    document.getElementById('serifBtn').addEventListener('click', () => {
+      state.fontFamily = 'serif';
+      renderReader();
+    });
+
+    document.getElementById('sansBtn').addEventListener('click', () => {
+      state.fontFamily = 'sans';
+      renderReader();
+    });
+
+    document.getElementById('fontDownBtn').addEventListener('click', () => {
+      state.fontSize = Math.max(13, state.fontSize - 1);
+      renderReader();
+    });
+
+    document.getElementById('fontUpBtn').addEventListener('click', () => {
+      state.fontSize = Math.min(22, state.fontSize + 1);
+      renderReader();
+    });
+
+    document.getElementById('clueToggleBtn').addEventListener('click', () => {
+      state.cluesEnabled = !state.cluesEnabled;
+      renderReader();
+      renderQuiz();
+    });
+
+    document.getElementById('toggleReaderFocusBtn').addEventListener('click', () => {
+      state.readerFocus = !state.readerFocus;
+      applyFocusLayout();
+    });
+
+    document.getElementById('submitPackageBtn').addEventListener('click', () => submitCurrentPackage(false));
+    document.getElementById('forceSubmitBtn').addEventListener('click', () => submitCurrentPackage(true));
+    document.getElementById('cancelIncompleteBtn').addEventListener('click', () => {
+      state.pendingForceSubmit = false;
+      renderQuiz();
+    });
+
+    document.getElementById('retryPackageBtn').addEventListener('click', resetCurrentPackage);
+
+    document.getElementById('nextPackageBtn').addEventListener('click', () => {
+      state.currentPkgIndex = (state.currentPkgIndex + 1) % packages.length;
+      state.pendingForceSubmit = false;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Modal handlers for + Muat Paket Soal Baru
+    function openImportModal() {
+      importFeedbackMsg.classList.add('hidden');
+      importModal.classList.remove('hidden');
+      importModal.classList.add('flex');
+    }
+
+    function closeImportModal() {
+      importModal.classList.add('hidden');
+      importModal.classList.remove('flex');
+    }
+
+    function showImportFeedback(message, isError = false) {
+      importFeedbackMsg.textContent = message;
+      importFeedbackMsg.className = isError
+        ? 'text-xs p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-900'
+        : 'text-xs p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900';
+      importFeedbackMsg.classList.remove('hidden');
+    }
+
+    document.getElementById('openImportModalBtn').addEventListener('click', openImportModal);
+    document.getElementById('closeImportModalBtn').addEventListener('click', closeImportModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeImportModal);
+
+    document.getElementById('fillSampleJsonBtn').addEventListener('click', () => {
+      const sample = {
+        tabLabel: 'MIPY #9 • Teks 1 (1–2)',
+        toLabel: 'TO MIPY #9 (Custom)',
+        rangeLabel: 'Latihan Tambahan • Soal 1–2',
+        source: 'Custom Practice Set',
+        meta: '1 Text • ~2 min read',
+        title: 'Digital Reading Habits Among Students',
+        subtitle: 'Contoh paket soal tambahan yang disimpan otomatis di localStorage browser.',
+        passages: [
+          {
+            label: 'Text 1',
+            paragraphs: [
+              'Many students read long articles on screens while multitasking across chat apps. Researchers note that deep comprehension improves when readers minimize distractions and take brief notes on key claims.'
+            ]
+          }
+        ],
+        questions: [
+          {
+            number: 1,
+            question: 'According to the passage, what helps improve deep comprehension?',
+            options: [
+              'A. Reading faster without pausing',
+              'B. Minimizing distractions and taking brief notes on key claims',
+              'C. Switching between chat apps while reading',
+              'D. Skipping long paragraphs',
+              'E. Reading only headlines'
+            ],
+            correctIndex: 1,
+            explanation: 'Teks menyebutkan pemahaman mendalam meningkat saat pembaca meminimalkan distraksi dan mencatat poin utama.'
+          },
+          {
+            number: 2,
+            question: 'The word distractions in the text is closest in meaning to',
+            options: ['A. interruptions', 'B. summaries', 'C. habits', 'D. schedules', 'E. improvements'],
+            correctIndex: 0,
+            explanation: '"Distractions" berarti gangguan yang mengalihkan perhatian (interruptions).'
+          }
+        ]
+      };
+      importJsonTextarea.value = JSON.stringify(sample, null, 2);
+      importFeedbackMsg.classList.add('hidden');
+    });
+
+    document.getElementById('saveImportedSetBtn').addEventListener('click', () => {
+      const raw = importJsonTextarea.value.trim();
+      if (!raw) {
+        showImportFeedback('Silakan tempel format JSON paket soal terlebih dahulu.', true);
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') {
+          showImportFeedback('Format JSON harus berupa objek paket soal.', true);
+          return;
+        }
+        if (!Array.isArray(parsed.questions) || parsed.questions.length === 0) {
+          showImportFeedback('Paket soal wajib memiliki array "questions" dengan minimal 1 soal.', true);
+          return;
+        }
+
+        const newPkg = {
+          id: `custom-${Date.now()}`,
+          tabLabel: parsed.tabLabel || 'Paket Tambahan',
+          toLabel: parsed.toLabel || 'TO MIPY Custom',
+          rangeLabel: parsed.rangeLabel || `Soal 1–${parsed.questions.length}`,
+          source: parsed.source || 'Saved in localStorage',
+          meta: parsed.meta || `${parsed.questions.length} Questions`,
+          title: parsed.title || 'Paket Latihan Tambahan',
+          subtitle: parsed.subtitle || 'Paket soal buatan pengguna.',
+          forumPosts: Array.isArray(parsed.forumPosts) ? parsed.forumPosts : undefined,
+          passages: Array.isArray(parsed.passages)
+            ? parsed.passages
+            : !Array.isArray(parsed.forumPosts)
+              ? [{ label: 'Text 1', paragraphs: ['Teks bacaan tambahan.'] }]
+              : undefined,
+          questions: parsed.questions.map((q, idx) => ({
+            number: q.number || idx + 1,
+            question: q.question || `Pertanyaan ${idx + 1}`,
+            options: Array.isArray(q.options) && q.options.length > 0
+              ? q.options
+              : ['A. Opsi 1', 'B. Opsi 2', 'C. Opsi 3', 'D. Opsi 4', 'E. Opsi 5'],
+            correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : 0,
+            explanation: q.explanation || 'Pembahasan tersedia setelah pengumpulan.'
+          }))
+        };
+
+        const existingCustom = loadCustomPackages();
+        existingCustom.push(newPkg);
+        localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(existingCustom));
+
+        packages = [...BUILTIN_PACKAGES, ...existingCustom];
+        state.currentPkgIndex = packages.length - 1;
+        state.pendingForceSubmit = false;
+        renderAll();
+        showImportFeedback('Paket soal berhasil disimpan ke localStorage dan dibuka.', false);
+        setTimeout(() => {
+          closeImportModal();
+        }, 500);
+      } catch (err) {
+        showImportFeedback(`JSON tidak valid: ${err.message}`, true);
+      }
+    });
+
+    document.getElementById('clearCustomSetsBtn').addEventListener('click', () => {
+      localStorage.removeItem(CUSTOM_STORAGE_KEY);
+      packages = [...BUILTIN_PACKAGES];
+      state.currentPkgIndex = 0;
+      state.pendingForceSubmit = false;
+      renderAll();
+      showImportFeedback('Semua paket soal tambahan telah dihapus.', false);
+    });
+
+    // Initial render starting directly at TO MIPY #8 Text 1 (Q1-Q6)
+    renderAll();
+  </script>
+</body>
+</html>
